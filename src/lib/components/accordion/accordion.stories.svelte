@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { Package, RotateCcw, ShieldCheck, Truck } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './accordion.docs.md?raw';
 	import type { AccordionItem, Props as AccordionProps } from './accordion.svelte';
 	import Accordion from './accordion.svelte';
 
@@ -37,6 +38,9 @@
 		component: Accordion,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
