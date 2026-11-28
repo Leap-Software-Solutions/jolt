@@ -7,6 +7,7 @@
 		XIcon,
 	} from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './timeline.docs.md?raw';
 	import { Avatar } from '../avatar/index.js';
 	import Timeline from './timeline.svelte';
 	import type { Props as TimelineProps, TimelineEvent, TimelineGroup } from './types.js';
@@ -108,6 +109,9 @@
 		component: Timeline,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
