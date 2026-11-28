@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './chat-tool-call.docs.md?raw';
 	import { CodeBlock } from '../code-block/index.js';
 	import ChatToolCall, { type Props as ChatToolCallProps } from './chat-tool-call.svelte';
 
@@ -18,6 +19,9 @@
 		component: ChatToolCall,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
