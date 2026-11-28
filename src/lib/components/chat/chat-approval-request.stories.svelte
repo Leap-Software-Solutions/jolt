@@ -6,7 +6,7 @@
 	import ChatApprovalRequest from './chat-approval-request.svelte';
 
 	const { Story } = defineMeta({
-		title: 'Chat/Chat Approval Request',
+		title: 'Chat/Approval Request',
 		component: ChatApprovalRequest,
 		tags: ['autodocs'],
 		parameters: {

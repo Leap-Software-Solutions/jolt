@@ -4,7 +4,7 @@
 	import ReactionBar from './reaction-bar.svelte';
 
 	const { Story } = defineMeta({
-		title: 'Data Display/Reaction Bar',
+		title: 'Actions/Reaction Bar',
 		component: ReactionBar,
 		tags: ['autodocs'],
 		parameters: {

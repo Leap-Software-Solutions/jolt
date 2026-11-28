@@ -3,7 +3,7 @@
 	import ChatViewport, { type Props as ChatViewportProps } from './chat-viewport.svelte';
 
 	const { Story } = defineMeta({
-		title: 'Chat/Chat Viewport',
+		title: 'Chat/Viewport',
 		component: ChatViewport,
 		tags: ['autodocs'],
 		parameters: {

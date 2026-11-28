@@ -3,7 +3,7 @@
 	import ChatLoader from './chat-loader.svelte';
 
 	const { Story } = defineMeta({
-		title: 'Chat/Chat Loader',
+		title: 'Chat/Loader',
 		component: ChatLoader,
 		tags: ['autodocs'],
 		parameters: {
