@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './multi-select.docs.md?raw';
 	import type { Component } from 'svelte';
 	import MultiSelect from './multi-select.svelte';
 	import type { Props as MultiSelectProps } from './types.js';
@@ -25,6 +26,9 @@
 		component: MultiSelectEngineer,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
