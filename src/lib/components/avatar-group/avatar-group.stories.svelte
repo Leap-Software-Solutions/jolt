@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './avatar-group.docs.md?raw';
 	import type { AvatarStatus } from '../avatar/index.js';
 	import type { AvatarGroupItem, Props as AvatarGroupProps } from './avatar-group.svelte';
 	import AvatarGroup from './avatar-group.svelte';
@@ -9,6 +10,9 @@
 		component: AvatarGroup,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
