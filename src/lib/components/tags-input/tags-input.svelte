@@ -13,6 +13,8 @@
 		describedBy,
 		invalid = false,
 		disabled = false,
+		name,
+		required,
 		maxTags,
 		validate,
 		normalize = (tag: string): string => tag.trim(),
@@ -162,6 +164,8 @@
 		bind:this={inputElement}
 		bind:value={inputValue}
 		{id}
+		{name}
+		{required}
 		data-slot="tags-input-input"
 		aria-label={ariaLabel ?? placeholder}
 		aria-describedby={describedBy}

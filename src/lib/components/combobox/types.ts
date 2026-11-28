@@ -28,6 +28,12 @@ export type Props<T> = {
 	placeholder?: string;
 	ariaLabel?: string;
 	triggerLabel?: string;
+	/** ID applied to the text input for label composition. */
+	id?: string;
+	/** IDs of helper text connected to the input through `aria-describedby`. */
+	describedBy?: string;
+	/** Applies invalid styling and exposes `aria-invalid` on the input. */
+	invalid?: boolean;
 	open?: boolean;
 	onOpenChange?: (open: boolean) => void;
 	disabled?: boolean;

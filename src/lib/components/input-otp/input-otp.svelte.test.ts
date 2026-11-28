@@ -14,7 +14,12 @@ test('renders numeric slots and wires the hidden input', async () => {
 	document.body.appendChild(target);
 	const app = mount(InputOTP, {
 		target,
-		props: { ariaLabel: 'Verification code', describedBy: 'code-hint' },
+		props: {
+			ariaLabel: 'Verification code',
+			describedBy: 'code-hint',
+			name: 'code',
+			required: true,
+		},
 	});
 	await tick();
 

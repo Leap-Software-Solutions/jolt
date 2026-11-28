@@ -10,6 +10,8 @@
 		describedBy,
 		invalid = false,
 		disabled = false,
+		name,
+		required,
 		onValueChange,
 		onComplete,
 		class: className,
@@ -130,6 +132,8 @@
 	<input
 		bind:this={inputElement}
 		{id}
+		{name}
+		{required}
 		{disabled}
 		{value}
 		maxlength={slotCount}

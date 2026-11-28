@@ -11,6 +11,8 @@
 		{ id: 'grace', name: 'Grace Hopper' },
 	];
 
+	let { name, required }: { name?: string; required?: boolean } = $props();
+
 	let values = $state<Engineer[]>([]);
 </script>
 
@@ -20,6 +22,8 @@
 	getKey={(engineer) => engineer.id}
 	getLabel={(engineer) => engineer.name}
 	ariaLabel="Assign engineers"
+	{name}
+	{required}
 />
 
 <p data-testid="selected">{values.map((engineer) => engineer.name).join(', ')}</p>

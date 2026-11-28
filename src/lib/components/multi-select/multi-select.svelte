@@ -29,6 +29,8 @@
 		open = $bindable(false),
 		onOpenChange,
 		disabled,
+		name,
+		required,
 		class: className,
 		inputClass,
 		triggerClass,
@@ -131,6 +133,8 @@
 	onOpenChange={handleOpenChange}
 	onOpenChangeComplete={handleOpenChangeComplete}
 	{disabled}
+	{name}
+	{required}
 	items={bitItems}
 	bind:value={bitValues}
 	onValueChange={handleValuesChange}

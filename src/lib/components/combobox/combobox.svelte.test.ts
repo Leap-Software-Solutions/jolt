@@ -28,3 +28,22 @@ test('filters locally and selects an item', async () => {
 	unmount(app);
 	target.remove();
 });
+
+test('forwards field wiring and invalid styling to the input', async () => {
+	const target = document.createElement('div');
+	document.body.appendChild(target);
+
+	const app = mount(ComboboxTest, {
+		target,
+		props: { id: 'assignee', describedBy: 'assignee-hint', invalid: true },
+	});
+	const input = target.querySelector<HTMLInputElement>('[data-slot="combobox-input"]');
+
+	expect(input?.id).toBe('assignee');
+	expect(input?.getAttribute('aria-describedby')).toBe('assignee-hint');
+	expect(input?.getAttribute('aria-invalid')).toBe('true');
+	expect(input?.classList.contains('border-destructive')).toBe(true);
+
+	unmount(app);
+	target.remove();
+});

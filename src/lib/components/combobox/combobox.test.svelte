@@ -12,7 +12,17 @@
 		{ id: 'alan', name: 'Alan Turing' },
 	];
 
-	let { value = $bindable<Engineer | undefined>() }: { value?: Engineer } = $props();
+	let {
+		value = $bindable<Engineer | undefined>(),
+		id,
+		describedBy,
+		invalid,
+	}: {
+		value?: Engineer;
+		id?: string;
+		describedBy?: string;
+		invalid?: boolean;
+	} = $props();
 </script>
 
 <Combobox
@@ -22,5 +32,8 @@
 	getLabel={(engineer) => engineer.name}
 	ariaLabel="Engineer"
 	placeholder="Search engineers"
+	{id}
+	{describedBy}
+	{invalid}
 />
 <span data-testid="value">{value?.name ?? 'none'}</span>

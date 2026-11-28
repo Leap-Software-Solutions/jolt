@@ -22,6 +22,10 @@ export type Props<T> = {
 	open?: boolean;
 	onOpenChange?: (open: boolean) => void;
 	disabled?: boolean;
+	/** Name submitted with the form. */
+	name?: string;
+	/** Marks the control required for form submission. */
+	required?: boolean;
 	class?: string;
 	inputClass?: string;
 	triggerClass?: string;

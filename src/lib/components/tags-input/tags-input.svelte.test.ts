@@ -158,3 +158,17 @@ test('wires invalid state and descriptions to the input', () => {
 	unmount(app);
 	target.remove();
 });
+
+test('forwards the form name and required state to the input', async () => {
+	const target = document.createElement('div');
+	document.body.appendChild(target);
+
+	const app = mountTagsInput(target, { name: 'labels', required: true });
+	const input = target.querySelector<HTMLInputElement>('[data-slot="tags-input-input"]');
+
+	expect(input?.name).toBe('labels');
+	expect(input?.required).toBe(true);
+
+	unmount(app);
+	target.remove();
+});

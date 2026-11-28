@@ -7,6 +7,10 @@ export type Props = {
 	describedBy?: string;
 	invalid?: boolean;
 	disabled?: boolean;
+	/** Name submitted with the form. */
+	name?: string;
+	/** Marks the input required for form submission. */
+	required?: boolean;
 	onValueChange?: (value: string) => void;
 	onComplete?: (value: string) => void;
 	class?: string;

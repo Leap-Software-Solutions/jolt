@@ -9,6 +9,10 @@ export type Props = {
 	describedBy?: string;
 	invalid?: boolean;
 	disabled?: boolean;
+	/** Name submitted with the form. */
+	name?: string;
+	/** Marks the input required for form submission. */
+	required?: boolean;
 	maxTags?: number;
 	validate?: (value: string) => boolean;
 	normalize?: (value: string) => string;

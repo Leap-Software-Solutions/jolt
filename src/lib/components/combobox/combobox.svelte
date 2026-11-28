@@ -29,6 +29,9 @@
 		placeholder = 'Search...',
 		ariaLabel,
 		triggerLabel = 'Toggle options',
+		id,
+		describedBy,
+		invalid,
 		class: className,
 		inputClass,
 		triggerClass,
@@ -152,8 +155,11 @@
 	<div class={cls('relative', className)}>
 		<BitsCombobox.Input
 			bind:ref={inputElement}
+			{id}
 			data-slot="combobox-input"
 			aria-label={ariaLabel ?? placeholder}
+			aria-describedby={describedBy}
+			aria-invalid={invalid || undefined}
 			{placeholder}
 			onfocus={(event) => {
 				if (event.currentTarget.value) event.currentTarget.select();
@@ -163,6 +169,7 @@
 				'flex h-9 w-full items-center rounded-md border border-input bg-background px-3 py-2 pe-9 text-sm shadow-xs transition-[color,box-shadow] duration-150 ease-out motion-reduce:transition-none',
 				'placeholder:text-muted-foreground',
 				'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden',
+				invalid && 'border-destructive focus-visible:ring-destructive',
 				'disabled:cursor-not-allowed disabled:opacity-50',
 				inputClass,
 			)}

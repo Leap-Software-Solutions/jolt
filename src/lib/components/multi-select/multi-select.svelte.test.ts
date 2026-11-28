@@ -7,7 +7,7 @@ test('selects and removes values', async () => {
 	const target = document.createElement('div');
 	document.body.appendChild(target);
 
-	const app = mount(MultiSelectTest, { target });
+	const app = mount(MultiSelectTest, { target, props: { name: 'engineers', required: true } });
 	const input = target.querySelector<HTMLInputElement>('input');
 
 	expect(input).not.toBeNull();
@@ -27,6 +27,10 @@ test('selects and removes values', async () => {
 
 	expect(target.querySelector('[data-testid="selected"]')?.textContent).toBe('Ada Lovelace');
 	expect(target.textContent).toContain('Ada Lovelace');
+
+	const hiddenInput = target.querySelector<HTMLInputElement>('input[name="engineers"]');
+	expect(hiddenInput).not.toBeNull();
+	expect(hiddenInput?.required).toBe(true);
 
 	const remove = target.querySelector<HTMLButtonElement>('[aria-label="Remove Ada Lovelace"]');
 	expect(remove).not.toBeNull();
