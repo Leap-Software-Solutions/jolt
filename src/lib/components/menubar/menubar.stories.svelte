@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { Copy, FilePlus, FolderOpen, Redo2, Save, Scissors, Undo2 } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './menubar.docs.md?raw';
 	import Menubar from './menubar.svelte';
 	import type { MenubarMenu, Props as MenubarProps } from './types.js';
 
@@ -46,6 +47,9 @@
 		component: Menubar,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
