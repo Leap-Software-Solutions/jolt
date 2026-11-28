@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './calendar.docs.md?raw';
 	import Calendar from './calendar.svelte';
 	import type { Props as CalendarProps } from './types.js';
 
@@ -8,6 +9,9 @@
 		component: Calendar,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
