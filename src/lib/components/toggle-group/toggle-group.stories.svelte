@@ -8,6 +8,7 @@
 		Underline,
 	} from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './toggle-group.docs.md?raw';
 	import type { Props as ToggleGroupProps, ToggleGroupItem } from './toggle-group.svelte';
 	import ToggleGroup from './toggle-group.svelte';
 
@@ -28,6 +29,9 @@
 		component: ToggleGroup,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
