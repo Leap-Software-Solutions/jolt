@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './stepper.docs.md?raw';
 	import Stepper from './stepper.svelte';
 	import type { Props as StepperProps, StepperStep } from './types.js';
 
@@ -53,6 +54,9 @@
 		component: Stepper,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
