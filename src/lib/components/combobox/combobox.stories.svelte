@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import type { Component } from 'svelte';
 	import componentDocs from './combobox.docs.md?raw';
 	import Combobox from './combobox.svelte';
@@ -179,7 +180,21 @@
 	</div>
 {/snippet}
 
-<Story name="Default" {template} />
+<Story
+	name="Default"
+	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const input = canvas.getByRole('combobox', { name: 'Assign engineer' });
+		await userEvent.click(input);
+		await userEvent.clear(input);
+		await userEvent.type(input, 'grace');
+		await userEvent.keyboard('{ArrowDown}{Enter}');
+		await expect(canvas.getByText('Selected: Grace Hopper (Engineer)')).toBeInTheDocument();
+	}}
+/>
+
+<Story name="Disabled" args={{ disabled: true }} {template} />
 
 <Story name="With custom item" template={customTemplate} />
 

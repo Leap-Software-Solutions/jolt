@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { BoldIcon, HeartIcon } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import componentDocs from './toggle.docs.md?raw';
 	import type { Props as ToggleProps } from './toggle.svelte';
 	import Toggle from './toggle.svelte';
@@ -36,8 +37,19 @@
 	</Toggle>
 {/snippet}
 
-<Story name="Default" {template} />
+<Story
+	name="Default"
+	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const toggle = canvas.getByRole('button', { name: 'Bold' });
+		await userEvent.click(toggle);
+		await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+	}}
+/>
 
 <Story name="Outline" args={{ variant: 'outline' }} {template} />
 
 <Story name="Icon only" template={iconTemplate} />
+
+<Story name="Disabled" args={{ disabled: true }} {template} />

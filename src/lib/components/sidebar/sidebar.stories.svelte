@@ -68,3 +68,5 @@
 {/snippet}
 
 <Story name="Default" {template} />
+
+<Story name="Collapsed" args={{ collapsed: true }} {template} />

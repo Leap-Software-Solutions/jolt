@@ -8,6 +8,7 @@
 		Underline,
 	} from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import componentDocs from './toggle-group.docs.md?raw';
 	import type { Props as ToggleGroupProps, ToggleGroupItem } from './toggle-group.svelte';
 	import ToggleGroup from './toggle-group.svelte';
@@ -48,7 +49,16 @@
 	<ToggleGroup {...args} />
 {/snippet}
 
-<Story name="Default" {template} />
+<Story
+	name="Default"
+	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const center = canvas.getByRole('radio', { name: 'Align center' });
+		await userEvent.click(center);
+		await expect(center).toHaveAttribute('aria-checked', 'true');
+	}}
+/>
 
 <Story
 	name="Multiple"

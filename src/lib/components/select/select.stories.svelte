@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import type { Component } from 'svelte';
 	import componentDocs from './select.docs.md?raw';
 	import Select from './select.svelte';
@@ -84,7 +85,17 @@
 	</div>
 {/snippet}
 
-<Story name="Default" {template} />
+<Story
+	name="Default"
+	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const body = within(canvasElement.ownerDocument.body);
+		await userEvent.click(canvas.getByRole('combobox', { name: 'Status' }));
+		await userEvent.click(await body.findByRole('option', { name: 'Draft' }));
+		await expect(canvas.getByText('Selected: draft')).toBeInTheDocument();
+	}}
+/>
 
 <Story
 	name="Scrollable"

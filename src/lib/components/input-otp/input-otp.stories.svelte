@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import componentDocs from './input-otp.docs.md?raw';
 	import InputOTP from './input-otp.svelte';
 	import type { Props as InputOTPProps } from './types.js';
@@ -45,7 +46,15 @@
 	<InputOTP {...args} value="123456" />
 {/snippet}
 
-<Story name="Default" {template} />
+<Story
+	name="Default"
+	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await userEvent.type(canvas.getByRole('textbox', { name: 'Verification code' }), '123456');
+		await expect(canvas.getByText('Value: 123456 · Completed: 123456')).toBeInTheDocument();
+	}}
+/>
 
 <Story name="Four digits" args={{ length: 4 }} {template} />
 

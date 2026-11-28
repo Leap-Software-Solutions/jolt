@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import Button from '../button/button.svelte';
 	import Input from '../input/input.svelte';
 	import Label from '../label/label.svelte';
@@ -56,7 +57,16 @@
 	</Popover>
 {/snippet}
 
-<Story name="Default" {template} />
+<Story
+	name="Default"
+	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const body = within(canvasElement.ownerDocument.body);
+		await userEvent.click(canvas.getByRole('button', { name: 'Open popover' }));
+		await expect(await body.findByText('Popover content')).toBeInTheDocument();
+	}}
+/>
 
 <Story name="Top" args={{ side: 'top' }} {template} />
 

@@ -41,6 +41,8 @@
 	{template}
 />
 
+<Story name="Invalid" args={{ invalid: true }} {template} />
+
 <Story name="Indeterminate" args={{ indeterminate: true }} {template} />
 
 <Story name="Disabled" args={{ disabled: true }} {template} />

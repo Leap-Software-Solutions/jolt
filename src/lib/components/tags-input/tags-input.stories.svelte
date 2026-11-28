@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import componentDocs from './tags-input.docs.md?raw';
 	import TagsInput from './tags-input.svelte';
 	import type { Props as TagsInputProps } from './types.js';
@@ -32,7 +33,15 @@
 	</div>
 {/snippet}
 
-<Story name="Default" {template} />
+<Story
+	name="Default"
+	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await userEvent.type(canvas.getByRole('textbox', { name: 'Retro tags' }), 'review{Enter}');
+		await expect(canvas.getByText('retro, action-item, review')).toBeInTheDocument();
+	}}
+/>
 
 <Story name="Disabled" args={{ disabled: true }} {template} />
 

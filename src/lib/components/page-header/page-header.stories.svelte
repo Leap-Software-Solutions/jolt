@@ -43,3 +43,11 @@
 {/snippet}
 
 <Story name="Default" {template} />
+
+{#snippet minimalTemplate(args: Omit<PageHeaderProps, 'breadcrumb' | 'actions'>)}
+	<div class="w-[42rem]">
+		<PageHeader {...args} />
+	</div>
+{/snippet}
+
+<Story name="Minimal" template={minimalTemplate} />

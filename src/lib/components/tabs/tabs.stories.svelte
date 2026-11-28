@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { BellIcon, SettingsIcon, UserIcon } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import componentDocs from './tabs.docs.md?raw';
 	import type { TabsItem } from './tabs.svelte';
 	import Tabs from './tabs.svelte';
@@ -58,7 +59,15 @@
 	</div>
 {/snippet}
 
-<Story name="Default" {template} />
+<Story
+	name="Default"
+	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await userEvent.click(canvas.getByRole('tab', { name: 'Activity' }));
+		await expect(canvas.getByText('Active tab: activity')).toBeInTheDocument();
+	}}
+/>
 
 <Story name="Plain" args={{ items: plainTabs }} {template} />
 

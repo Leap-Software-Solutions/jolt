@@ -61,6 +61,8 @@
 
 <Story name="Disabled" args={{ disabled: true }} {template} />
 
+<Story name="Invalid" args={{ invalid: true }} {template} />
+
 <Story name="Loading" args={{ loading: true }} {template} />
 
 {#snippet emptyTemplate(

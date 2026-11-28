@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import Button from '../button/button.svelte';
 	import componentDocs from './dialog.docs.md?raw';
 	import Dialog, { type Props as DialogProps } from './dialog.svelte';
@@ -42,6 +43,12 @@
 	name="Default"
 	args={{ title: 'Delete asset', description: 'This action cannot be undone.' }}
 	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const body = within(canvasElement.ownerDocument.body);
+		await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
+		await expect(await body.findByRole('dialog')).toBeInTheDocument();
+	}}
 />
 
 <Story name="Without description" args={{ title: 'Rename asset' }} {template} />

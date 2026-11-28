@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import Button from '../button/button.svelte';
 	import componentDocs from './confirm-dialog.docs.md?raw';
 	import ConfirmDialog, { type Props as ConfirmDialogProps } from './confirm-dialog.svelte';
@@ -44,4 +45,15 @@
 	</p>
 {/snippet}
 
-<Story name="Default" {template} />
+<Story
+	name="Default"
+	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const body = within(canvasElement.ownerDocument.body);
+		await userEvent.click(canvas.getByRole('button', { name: 'Delete asset' }));
+		const dialog = await body.findByRole('alertdialog');
+		await userEvent.click(within(dialog).getByRole('button', { name: 'Delete asset' }));
+		await expect(canvas.getByText('Confirmed')).toBeInTheDocument();
+	}}
+/>

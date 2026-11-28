@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import Button from '../button/button.svelte';
 	import componentDocs from './sheet.docs.md?raw';
 	import Sheet, { type Props as SheetProps } from './sheet.svelte';
@@ -70,7 +71,16 @@
 	</Sheet>
 {/snippet}
 
-<Story name="Default" {template} />
+<Story
+	name="Default"
+	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const body = within(canvasElement.ownerDocument.body);
+		await userEvent.click(canvas.getByRole('button', { name: 'Open sheet' }));
+		await expect(await body.findByRole('dialog')).toBeInTheDocument();
+	}}
+/>
 
 <Story name="From the left" args={{ side: 'left' }} {template} />
 

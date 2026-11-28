@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import componentDocs from './pagination.docs.md?raw';
 	import Pagination, { type Props as PaginationProps } from './pagination.svelte';
 
@@ -33,7 +34,15 @@
 	</div>
 {/snippet}
 
-<Story name="Default" {template} />
+<Story
+	name="Default"
+	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await userEvent.click(canvas.getByRole('button', { name: 'Next page' }));
+		await expect(canvas.getByText('Page 2')).toBeInTheDocument();
+	}}
+/>
 
 <Story name="Few pages" args={{ count: 35, perPage: 10 }} {template} />
 

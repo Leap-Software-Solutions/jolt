@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { Package, RotateCcw, ShieldCheck, Truck } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import componentDocs from './accordion.docs.md?raw';
 	import type { AccordionItem, Props as AccordionProps } from './accordion.svelte';
 	import Accordion from './accordion.svelte';
@@ -58,7 +59,16 @@
 	</div>
 {/snippet}
 
-<Story name="Default" {template} />
+<Story
+	name="Default"
+	{template}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const trigger = canvas.getByRole('button', { name: /How long does shipping take/ });
+		await userEvent.click(trigger);
+		await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+	}}
+/>
 
 <Story name="Multiple" args={{ type: 'multiple', value: ['shipping', 'returns'] }} {template} />
 
