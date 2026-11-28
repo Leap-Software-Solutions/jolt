@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './radio-group.docs.md?raw';
 	import type { Props as RadioGroupProps, RadioGroupItem } from './radio-group.svelte';
 	import RadioGroup from './radio-group.svelte';
 
@@ -14,6 +15,9 @@
 		component: RadioGroup,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
