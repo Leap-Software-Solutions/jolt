@@ -194,6 +194,7 @@
 
 	<BitsCombobox.Portal>
 		<BitsCombobox.Content
+			aria-label={ariaLabel ?? placeholder}
 			data-slot="combobox-content"
 			class={cls(
 				'relative z-50 max-h-(--bits-combobox-content-available-height) w-(--bits-combobox-anchor-width) min-w-(--bits-combobox-anchor-width) overflow-x-hidden overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md',
