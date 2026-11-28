@@ -46,8 +46,20 @@
 	const is12Hour = $derived(hourCycle === 12);
 	const showMinutes = $derived(granularity !== 'hour');
 	const showSeconds = $derived(granularity === 'second');
-	const displayHour = $derived(is12Hour ? (hour % 12 === 0 ? 12 : hour % 12) : hour);
+	const displayHour = $derived(toDisplayHour(hour, is12Hour));
+	const popoverWidthClass = $derived(getPopoverWidthClass(showMinutes, showSeconds));
 	const period = $derived(hour < 12 ? 'AM' : 'PM');
+
+	function toDisplayHour(value: number, use12Hour: boolean): number {
+		if (!use12Hour) return value;
+		return value % 12 === 0 ? 12 : value % 12;
+	}
+
+	function getPopoverWidthClass(hasMinutes: boolean, hasSeconds: boolean): string {
+		if (hasSeconds) return 'w-72 p-3';
+		if (hasMinutes) return 'w-56 p-3';
+		return 'w-48 p-3';
+	}
 
 	function setTime(nextHour: number, nextMinute: number, nextSecond = second): void {
 		const nextValue = new Time(
@@ -139,10 +151,7 @@
 			</BitsTimeField.Input>
 		</BitsTimeField.Root>
 
-		<Popover
-			align="end"
-			contentClass={cls(showSeconds ? 'w-72 p-3' : showMinutes ? 'w-56 p-3' : 'w-48 p-3')}
-		>
+		<Popover align="end" contentClass={popoverWidthClass}>
 			{#snippet trigger(props)}
 				<Button
 					{...props}
