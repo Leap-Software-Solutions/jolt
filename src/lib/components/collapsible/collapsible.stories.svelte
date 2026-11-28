@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './collapsible.docs.md?raw';
 	import Button from '../button/button.svelte';
 	import Collapsible, { type Props as CollapsibleProps } from './collapsible.svelte';
 
@@ -8,6 +9,9 @@
 		component: Collapsible,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
