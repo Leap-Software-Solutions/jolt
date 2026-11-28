@@ -4,6 +4,8 @@ Leap's Svelte 5 component library. Black-and-white foundations with a restrained
 
 ## Development
 
+Storybook is the component catalog and documentation surface. Run `pnpm storybook` to browse components, props, guidance, and interaction examples.
+
 Requires Node 24+ and pnpm.
 
 ```sh

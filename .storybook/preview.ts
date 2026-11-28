@@ -16,6 +16,7 @@ const preview: Preview = {
 						'Theming',
 						'Typography',
 						'Component guidelines',
+						'Documenting components',
 						'Accessibility',
 					],
 					'Actions',

@@ -1,0 +1,74 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Documenting components" />
+
+# Documenting components
+
+Every component has a co-located `<component>.docs.md` file. The story file imports it as raw Markdown and passes it to `parameters.docs.description.component`, so the guidance appears on the autodocs page above the primary canvas.
+
+```ts
+import componentDocs from './button.docs.md?raw';
+
+const { Story } = defineMeta({
+	component: Button,
+	parameters: {
+		docs: {
+			description: { component: componentDocs },
+		},
+	},
+});
+```
+
+Keep the docs focused on the component, not on the shared conventions in Component guidelines.
+
+## Page shape
+
+Use this structure for substantial components:
+
+1. A short overview of what the component is and the problem it solves.
+2. When to use it, and when a related component is a better fit.
+3. A minimal usage example.
+4. Composition, state, and callback notes.
+5. Accessibility and keyboard notes.
+6. Related components.
+
+Small primitives can combine the overview, usage, and related notes into a few sentences. Do not add a Props heading; the autodocs Controls table owns the API reference.
+
+## Props and events
+
+Put JSDoc on every public prop, item field, callback, and snippet argument. Storybook reads that text into the Controls table.
+
+```ts
+export type Props = {
+	/** Number of numeric slots. Defaults to six. */
+	length?: number;
+};
+```
+
+Use `argTypes` only where autodocs needs help: enum options, object editors, or a low-value native prop that should be hidden. Snippets and callbacks are code-only; hide them from Controls rather than presenting an unusable “Setup controls” row.
+
+## Stories
+
+Stories are the examples, not a second API reference.
+
+- Put the primary example first.
+- Then variants, then sizes, then states, then composition, then edge cases.
+- Use sentence case for story names.
+- Add a one-sentence story description when the name does not fully explain what is being demonstrated.
+- Add a story for every meaningful variant, state, and composition path.
+- Use `play` functions for keyboard, overlay, and selection behaviour that is not obvious from a static render.
+- Keep examples generic. No downstream application names or product-specific vocabulary.
+
+## Accessibility
+
+Stories run axe at error level. That catches structural problems, not missing keyboard flows or misleading semantics. For interactive components, verify focus order, Escape handling, arrow keys, and announcements manually or with a play function.
+
+## Checklist
+
+- [ ] `<component>.docs.md` exists and is imported by the story.
+- [ ] The primary story comes first.
+- [ ] Every public prop has JSDoc.
+- [ ] Controls do not expose unusable snippet or callback rows.
+- [ ] Variants, sizes, states, and edge cases are represented.
+- [ ] Interactive behaviour has a play function or component test.
+- [ ] Light and dark docs pages have been checked.
