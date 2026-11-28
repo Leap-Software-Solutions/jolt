@@ -34,7 +34,9 @@
 
 	export type Props = WithElementRef<HTMLButtonAttributes> &
 		WithElementRef<HTMLAnchorAttributes> & {
+			/** Visual treatment applied to the button or link. */
 			variant?: ButtonVariant;
+			/** Control height, including the square icon-only size. */
 			size?: ButtonSize;
 		};
 </script>
