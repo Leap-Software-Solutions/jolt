@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { FolderKanban, House, Settings, Users } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './app-shell.docs.md?raw';
 	import PageHeader from '../page-header/page-header.svelte';
 	import Sidebar from '../sidebar/sidebar.svelte';
 	import type { SidebarGroup } from '../sidebar/types.js';
@@ -26,6 +27,9 @@
 		component: AppShell,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'fullscreen',
 		},
 	});
