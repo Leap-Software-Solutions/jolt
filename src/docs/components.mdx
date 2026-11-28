@@ -417,13 +417,21 @@ Set `locked` and `lockReason` for actions an automated run may never take. The a
 	import { Chat } from '@leap-online/jolt';
 
 	let value = $state('');
-	const messages = [
+	let messages = $state([
 		{ id: '1', role: 'user' as const, content: 'Summarise the release.' },
 		{ id: '2', role: 'assistant' as const, content: 'The release is ready.' },
-	];
+	]);
+
+	function handleSend(text: string): void {
+		messages = [
+			...messages,
+			{ id: String(messages.length + 1), role: 'user' as const, content: text },
+		];
+		value = '';
+	}
 </script>
 
-<Chat {messages} bind:value onSend={(message) => (value = message)} />
+<Chat {messages} bind:value onSend={handleSend} />
 ```
 
 For custom surfaces, compose the primitives directly:
