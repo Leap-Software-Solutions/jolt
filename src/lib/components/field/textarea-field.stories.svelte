@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './textarea-field.docs.md?raw';
 	import TextareaField from './textarea-field.svelte';
 	import type { TextareaFieldProps } from './types.js';
 
@@ -8,6 +9,9 @@
 		component: TextareaField,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
