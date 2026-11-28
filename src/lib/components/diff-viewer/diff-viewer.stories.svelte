@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './diff-viewer.docs.md?raw';
 	import type { Props as DiffViewerProps } from './diff-viewer.svelte';
 	import DiffViewer from './diff-viewer.svelte';
 
@@ -75,6 +76,9 @@
 		component: DiffViewer,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
