@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './split-button.docs.md?raw';
 	import type { Props as SplitButtonProps } from './split-button.svelte';
 	import SplitButton from './split-button.svelte';
 
@@ -14,6 +15,9 @@
 		component: SplitButton,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
