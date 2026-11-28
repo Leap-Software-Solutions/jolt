@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './tooltip.docs.md?raw';
 	import { Button } from '../button/index.js';
 	import Tooltip, { type Props as TooltipProps } from './tooltip.svelte';
 
@@ -8,6 +9,9 @@
 		component: Tooltip,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
