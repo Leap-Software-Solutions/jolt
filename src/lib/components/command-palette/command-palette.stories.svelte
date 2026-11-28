@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { FilePlus, FolderOpen, Search, Settings } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './command-palette.docs.md?raw';
 	import Button from '../button/button.svelte';
 	import CommandPalette, {
 		type CommandPaletteGroup,
@@ -29,6 +30,9 @@
 		component: CommandPalette,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
