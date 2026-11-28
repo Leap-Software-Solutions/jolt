@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './kbd.docs.md?raw';
 	import Kbd from './kbd.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: Kbd,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
