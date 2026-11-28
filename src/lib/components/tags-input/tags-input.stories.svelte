@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './tags-input.docs.md?raw';
 	import TagsInput from './tags-input.svelte';
 	import type { Props as TagsInputProps } from './types.js';
 
@@ -8,6 +9,9 @@
 		component: TagsInput,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
