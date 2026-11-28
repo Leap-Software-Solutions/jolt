@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { getLocalTimeZone, today } from '@internationalized/date';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './date-picker.docs.md?raw';
 	import DatePicker, { type Props as DatePickerProps } from './date-picker.svelte';
 
 	const { Story } = defineMeta({
@@ -8,6 +9,9 @@
 		component: DatePicker,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
