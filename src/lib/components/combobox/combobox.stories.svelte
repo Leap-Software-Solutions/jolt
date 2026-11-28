@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './combobox.docs.md?raw';
 	import type { Component } from 'svelte';
 	import Combobox from './combobox.svelte';
 	import type { Props as ComboboxProps } from './types.js';
@@ -24,6 +25,9 @@
 		component: ComboboxEngineer,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
