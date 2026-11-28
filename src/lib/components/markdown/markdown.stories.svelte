@@ -47,7 +47,7 @@
 />
 
 <Story
-	name="Sanitized HTML"
+	name="Sanitised HTML"
 	args={{
 		content:
 			'A safe paragraph.\n\n<script>alert("not allowed")</script>\n\n[Safe link](https://example.com)',

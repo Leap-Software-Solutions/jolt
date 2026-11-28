@@ -150,7 +150,7 @@
 	</div>
 </Story>
 
-<Story name="User Markdown" asChild>
+<Story name="User markdown" asChild>
 	<div class="h-[26rem] w-[42rem] max-w-full">
 		<Chat
 			messages={[
