@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './comment-thread.docs.md?raw';
 	import CommentThread from './comment-thread.svelte';
 	import type { CommentThreadComment, Props as CommentThreadProps } from './types.js';
 
@@ -23,6 +24,9 @@
 		component: CommentThread,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
