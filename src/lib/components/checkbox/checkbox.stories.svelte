@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './checkbox.docs.md?raw';
 	import type { Props as CheckboxProps } from './checkbox.svelte';
 	import Checkbox from './checkbox.svelte';
 
@@ -8,6 +9,9 @@
 		component: Checkbox,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
