@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './switch.docs.md?raw';
 	import type { Props as SwitchProps } from './switch.svelte';
 	import Switch from './switch.svelte';
 
@@ -8,6 +9,9 @@
 		component: Switch,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
