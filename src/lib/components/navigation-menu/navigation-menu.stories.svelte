@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './navigation-menu.docs.md?raw';
 	import NavigationMenu from './navigation-menu.svelte';
 	import type {
 		NavigationMenuItem,
@@ -14,6 +15,7 @@
 		parameters: {
 			layout: 'centered',
 			docs: {
+				description: { component: componentDocs },
 				story: {
 					inline: false,
 					height: '320px',
