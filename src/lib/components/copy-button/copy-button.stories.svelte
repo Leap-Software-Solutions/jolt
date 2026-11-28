@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './copy-button.docs.md?raw';
 	import type { Props as CopyButtonProps } from './copy-button.svelte';
 	import CopyButton from './copy-button.svelte';
 
@@ -8,6 +9,9 @@
 		component: CopyButton,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
