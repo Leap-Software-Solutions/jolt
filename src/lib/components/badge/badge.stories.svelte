@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { CheckIcon } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './badge.docs.md?raw';
 	import Badge from './badge.svelte';
 
 	const { Story } = defineMeta({
@@ -8,6 +9,9 @@
 		component: Badge,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		argTypes: {
