@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './toast.docs.md?raw';
 	import Button from '../button/button.svelte';
 	import { toast } from './index.js';
 	import Toast, { type Props as ToastProps } from './toast.svelte';
@@ -11,6 +12,7 @@
 		parameters: {
 			layout: 'centered',
 			docs: {
+				description: { component: componentDocs },
 				story: {
 					inline: false,
 					height: '360px',
