@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './email-input.docs.md?raw';
 	import type { Props as EmailInputProps } from './email-input.svelte';
 	import EmailInput from './email-input.svelte';
 
@@ -8,6 +9,9 @@
 		component: EmailInput,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
