@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './description-list.docs.md?raw';
 	import { Badge } from '../badge/index.js';
 	import DescriptionList, {
 		type DescriptionListItem,
@@ -22,6 +23,9 @@
 		component: DescriptionList,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
