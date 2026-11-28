@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './spinner.docs.md?raw';
 	import { Button } from '../button/index.js';
+	import componentDocs from './spinner.docs.md?raw';
 	import Spinner, { type Props as SpinnerProps, type SpinnerSize } from './spinner.svelte';
 
 	const { Story } = defineMeta({

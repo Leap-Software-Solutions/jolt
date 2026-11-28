@@ -1,8 +1,8 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './page-header.docs.md?raw';
 	import Breadcrumb from '../breadcrumb/breadcrumb.svelte';
 	import Button from '../button/button.svelte';
+	import componentDocs from './page-header.docs.md?raw';
 	import PageHeader, { type Props as PageHeaderProps } from './page-header.svelte';
 
 	const breadcrumbItems = [

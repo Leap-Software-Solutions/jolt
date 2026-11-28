@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './approval-bar.docs.md?raw';
 	import { Button } from '../button/index.js';
+	import componentDocs from './approval-bar.docs.md?raw';
 	import ApprovalBar from './approval-bar.svelte';
 	import type { ApprovalActionContext, Props as ApprovalBarProps } from './types.js';
 

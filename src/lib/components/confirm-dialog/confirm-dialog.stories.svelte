@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './confirm-dialog.docs.md?raw';
 	import Button from '../button/button.svelte';
+	import componentDocs from './confirm-dialog.docs.md?raw';
 	import ConfirmDialog, { type Props as ConfirmDialogProps } from './confirm-dialog.svelte';
 
 	const { Story } = defineMeta({

@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './avatar.docs.md?raw';
 	import { avatarAlt, avatarSrc } from '../../../docs/fixtures/avatar.js';
+	import componentDocs from './avatar.docs.md?raw';
 	import type { AvatarSize, AvatarStatus, Props as AvatarProps } from './avatar.svelte';
 	import Avatar from './avatar.svelte';
 

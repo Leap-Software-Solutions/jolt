@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './hover-card.docs.md?raw';
 	import Avatar from '../avatar/avatar.svelte';
+	import componentDocs from './hover-card.docs.md?raw';
 	import HoverCard, { type Props as HoverCardProps } from './hover-card.svelte';
 
 	const { Story } = defineMeta({

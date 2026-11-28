@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './collapsible.docs.md?raw';
 	import Button from '../button/button.svelte';
+	import componentDocs from './collapsible.docs.md?raw';
 	import Collapsible, { type Props as CollapsibleProps } from './collapsible.svelte';
 
 	const { Story } = defineMeta({

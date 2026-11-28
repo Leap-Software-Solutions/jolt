@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './dialog.docs.md?raw';
 	import Button from '../button/button.svelte';
+	import componentDocs from './dialog.docs.md?raw';
 	import Dialog, { type Props as DialogProps } from './dialog.svelte';
 
 	const { Story } = defineMeta({

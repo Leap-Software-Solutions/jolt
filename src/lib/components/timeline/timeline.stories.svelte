@@ -7,8 +7,8 @@
 		XIcon,
 	} from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './timeline.docs.md?raw';
 	import { Avatar } from '../avatar/index.js';
+	import componentDocs from './timeline.docs.md?raw';
 	import Timeline from './timeline.svelte';
 	import type { Props as TimelineProps, TimelineEvent, TimelineGroup } from './types.js';
 

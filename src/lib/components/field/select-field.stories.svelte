@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './select-field.docs.md?raw';
 	import type { Component } from 'svelte';
+	import componentDocs from './select-field.docs.md?raw';
 	import SelectField from './select-field.svelte';
 	import type { SelectFieldProps } from './types.js';
 

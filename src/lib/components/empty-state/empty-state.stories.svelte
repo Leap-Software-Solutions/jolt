@@ -1,8 +1,8 @@
 <script lang="ts" module>
 	import { UsersRoundIcon } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './empty-state.docs.md?raw';
 	import Button from '../button/button.svelte';
+	import componentDocs from './empty-state.docs.md?raw';
 	import EmptyState, { type Props as EmptyStateProps } from './empty-state.svelte';
 
 	const { Story } = defineMeta({

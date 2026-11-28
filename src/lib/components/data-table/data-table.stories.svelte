@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './data-table.docs.md?raw';
 	import type { Component } from 'svelte';
+	import componentDocs from './data-table.docs.md?raw';
 	import type { DataTableColumn, Props as DataTableProps } from './data-table.svelte';
 	import DataTable from './data-table.svelte';
 

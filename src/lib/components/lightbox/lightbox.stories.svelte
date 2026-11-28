@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './lightbox.docs.md?raw';
 	import { Button } from '../button/index.js';
+	import componentDocs from './lightbox.docs.md?raw';
 	import Lightbox from './lightbox.svelte';
 	import type { LightboxImage, LightboxItem } from './types.js';
 

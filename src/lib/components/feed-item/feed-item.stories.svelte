@@ -1,8 +1,8 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './feed-item.docs.md?raw';
 	import { Avatar } from '../avatar/index.js';
 	import { Badge } from '../badge/index.js';
+	import componentDocs from './feed-item.docs.md?raw';
 	import FeedItem, { type Props as FeedItemProps } from './feed-item.svelte';
 
 	const { Story } = defineMeta({

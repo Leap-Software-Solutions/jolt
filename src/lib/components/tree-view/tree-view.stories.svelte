@@ -1,8 +1,8 @@
 <script lang="ts" module>
 	import { FolderIcon, FolderOpenIcon, LockKeyholeIcon } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './tree-view.docs.md?raw';
 	import { moveTreeNode } from './move-tree-node.js';
+	import componentDocs from './tree-view.docs.md?raw';
 	import TreeView from './tree-view.svelte';
 	import type { TreeNode, TreeNodeMove } from './types.js';
 

@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './sheet.docs.md?raw';
 	import Button from '../button/button.svelte';
+	import componentDocs from './sheet.docs.md?raw';
 	import Sheet, { type Props as SheetProps } from './sheet.svelte';
 
 	const { Story } = defineMeta({

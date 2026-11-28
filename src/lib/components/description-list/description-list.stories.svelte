@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './description-list.docs.md?raw';
 	import { Badge } from '../badge/index.js';
+	import componentDocs from './description-list.docs.md?raw';
 	import DescriptionList, {
 		type DescriptionListItem,
 		type Props as DescriptionListProps,

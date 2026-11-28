@@ -1,8 +1,8 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './toast.docs.md?raw';
 	import Button from '../button/button.svelte';
 	import { toast } from './index.js';
+	import componentDocs from './toast.docs.md?raw';
 	import Toast, { type Props as ToastProps } from './toast.svelte';
 
 	const { Story } = defineMeta({

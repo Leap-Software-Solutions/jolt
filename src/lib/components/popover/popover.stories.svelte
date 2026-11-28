@@ -1,9 +1,9 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './popover.docs.md?raw';
 	import Button from '../button/button.svelte';
 	import Input from '../input/input.svelte';
 	import Label from '../label/label.svelte';
+	import componentDocs from './popover.docs.md?raw';
 	import Popover, { type Props as PopoverProps } from './popover.svelte';
 
 	const { Story } = defineMeta({

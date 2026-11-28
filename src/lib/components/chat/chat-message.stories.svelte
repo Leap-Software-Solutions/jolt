@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import componentDocs from './chat-message.docs.md?raw';
 	import { Button } from '../button/index.js';
+	import componentDocs from './chat-message.docs.md?raw';
 	import ChatMessage from './chat-message.svelte';
 
 	const { Story } = defineMeta({
