@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { FileText, Folder, House, Layers } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './breadcrumb.docs.md?raw';
 	import Breadcrumb, {
 		type BreadcrumbItem,
 		type Props as BreadcrumbProps,
@@ -27,6 +28,9 @@
 		component: Breadcrumb,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
