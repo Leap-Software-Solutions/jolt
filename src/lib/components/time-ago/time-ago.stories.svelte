@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './time-ago.docs.md?raw';
 	import TimeAgo from './time-ago.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: TimeAgo,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
