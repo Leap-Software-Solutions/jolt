@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './spinner.docs.md?raw';
 	import { Button } from '../button/index.js';
 	import Spinner, { type Props as SpinnerProps, type SpinnerSize } from './spinner.svelte';
 
@@ -8,6 +9,9 @@
 		component: Spinner,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
