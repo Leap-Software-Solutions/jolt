@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './metric-tile.docs.md?raw';
 	import MetricTile from './metric-tile.svelte';
 	import type { Props as MetricTileProps } from './types.js';
 
@@ -8,6 +9,9 @@
 		component: MetricTile,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
