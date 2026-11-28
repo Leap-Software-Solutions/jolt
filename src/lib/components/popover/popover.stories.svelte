@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './popover.docs.md?raw';
 	import Button from '../button/button.svelte';
 	import Input from '../input/input.svelte';
 	import Label from '../label/label.svelte';
@@ -10,6 +11,9 @@
 		component: Popover,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
