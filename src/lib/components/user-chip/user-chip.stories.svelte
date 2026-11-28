@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './user-chip.docs.md?raw';
 	import type { Props as UserChipProps } from './types.js';
 	import UserChip from './user-chip.svelte';
 
@@ -8,6 +9,9 @@
 		component: UserChip,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
