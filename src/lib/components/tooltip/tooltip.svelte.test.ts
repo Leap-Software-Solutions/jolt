@@ -1,4 +1,4 @@
-import { mount, tick, unmount } from 'svelte';
+import { mount, unmount } from 'svelte';
 import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import TooltipTest from './tooltip.test.svelte';
