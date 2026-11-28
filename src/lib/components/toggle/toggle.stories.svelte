@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { BoldIcon, HeartIcon } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './toggle.docs.md?raw';
 	import type { Props as ToggleProps } from './toggle.svelte';
 	import Toggle from './toggle.svelte';
 
@@ -9,6 +10,9 @@
 		component: Toggle,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
