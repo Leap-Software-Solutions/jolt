@@ -2,6 +2,19 @@ import { mount, unmount } from 'svelte';
 import { expect, test } from 'vitest';
 import AvatarTest from './avatar.test.svelte';
 
+test('wraps the avatar in a stable container', () => {
+	const target = document.createElement('div');
+	document.body.appendChild(target);
+
+	const app = mount(AvatarTest, { target });
+
+	expect(target.querySelector('[data-slot="avatar-wrapper"]')).not.toBeNull();
+	expect(target.querySelector('[data-slot="avatar-presence"]')).toBeNull();
+
+	unmount(app);
+	target.remove();
+});
+
 test('renders an accessible presence dot when a status is provided', () => {
 	const target = document.createElement('div');
 	document.body.appendChild(target);

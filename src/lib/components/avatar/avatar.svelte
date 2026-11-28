@@ -71,7 +71,7 @@
 	const statusText = $derived(status ? (statusLabel ?? statusLabels[status]) : '');
 </script>
 
-<span class="relative inline-flex shrink-0" data-slot="avatar-presence">
+<span class="relative inline-flex shrink-0" data-slot="avatar-wrapper">
 	<BitsAvatar.Root
 		data-slot="avatar"
 		class={cls('relative flex shrink-0 overflow-hidden rounded-full', sizeClasses[size], className)}
