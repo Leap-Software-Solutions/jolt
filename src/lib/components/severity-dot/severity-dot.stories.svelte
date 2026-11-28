@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './severity-dot.docs.md?raw';
 	import SeverityDot from './severity-dot.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: SeverityDot,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		argTypes: {
