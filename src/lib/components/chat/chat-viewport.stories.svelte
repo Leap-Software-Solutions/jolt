@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './chat-viewport.docs.md?raw';
 	import ChatViewport, { type Props as ChatViewportProps } from './chat-viewport.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: ChatViewport,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
