@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './inline-edit.docs.md?raw';
 	import type { Props as InlineEditProps } from './inline-edit.svelte';
 	import InlineEdit from './inline-edit.svelte';
 
@@ -8,6 +9,9 @@
 		component: InlineEdit,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
