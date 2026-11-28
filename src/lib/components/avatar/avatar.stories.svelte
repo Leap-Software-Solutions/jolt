@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './avatar.docs.md?raw';
 	import { avatarAlt, avatarSrc } from '../../../docs/fixtures/avatar.js';
 	import type { AvatarSize, AvatarStatus, Props as AvatarProps } from './avatar.svelte';
 	import Avatar from './avatar.svelte';
@@ -9,6 +10,9 @@
 		component: Avatar,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
