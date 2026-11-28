@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './table.docs.md?raw';
 	import type { Component } from 'svelte';
 	import Table from './table.svelte';
 	import type { Props as TableProps, TableColumn } from './types.js';
@@ -29,6 +30,9 @@
 		component: TableEngineers,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
