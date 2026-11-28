@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './card.docs.md?raw';
 	import { avatarAlt, avatarSrc } from '../../../docs/fixtures/avatar.js';
 	import type { Props as CardProps } from './card.svelte';
 	import Card from './card.svelte';
@@ -9,6 +10,9 @@
 		component: Card,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
