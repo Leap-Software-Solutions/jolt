@@ -17,7 +17,7 @@
 		type?: 'button' | 'submit' | 'reset';
 		children?: Snippet;
 		class?: string;
-		/** Attributes supplied by a tooltip trigger and forwarded to the button. */
+		/** Attributes supplied by a trigger composition such as Tooltip. */
 		triggerProps?: Record<string, unknown>;
 	};
 </script>
