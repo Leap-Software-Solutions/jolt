@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './sheet.docs.md?raw';
 	import Button from '../button/button.svelte';
 	import Sheet, { type Props as SheetProps } from './sheet.svelte';
 
@@ -8,6 +9,9 @@
 		component: Sheet,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
