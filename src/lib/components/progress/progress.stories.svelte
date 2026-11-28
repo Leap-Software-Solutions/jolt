@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './progress.docs.md?raw';
 	import Progress, { type Props as ProgressProps } from './progress.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: Progress,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
