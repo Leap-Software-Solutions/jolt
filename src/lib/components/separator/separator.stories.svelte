@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './separator.docs.md?raw';
 	import Separator from './separator.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: Separator,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
