@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './loader.docs.md?raw';
 	import Loader, { type Props as LoaderProps } from './loader.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: Loader,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
