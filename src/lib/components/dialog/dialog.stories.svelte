@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './dialog.docs.md?raw';
 	import Button from '../button/button.svelte';
 	import Dialog, { type Props as DialogProps } from './dialog.svelte';
 
@@ -8,6 +9,9 @@
 		component: Dialog,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
