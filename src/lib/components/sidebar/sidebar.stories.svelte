@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { FolderKanban, House, Settings, Users } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './sidebar.docs.md?raw';
 	import Sidebar from './sidebar.svelte';
 	import type { Props as SidebarProps, SidebarGroup } from './types.js';
 
@@ -24,6 +25,9 @@
 		component: Sidebar,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
