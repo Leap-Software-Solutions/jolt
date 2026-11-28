@@ -1,6 +1,6 @@
 # Jolt — Leap design system plan
 
-Status: active — `0.8.0` published
+Status: active — `0.8.0` published; documentation polish in progress
 Package: `@leap-online/jolt`
 License: MIT
 Repo: `~/projects/leap/jolt`
@@ -565,26 +565,28 @@ Structural exceptions: Card (content container with header/footer snippets), Sid
 Storybook navigation is purpose-based, not atomic:
 
 ```text
-Foundations/   Introduction, Installation, Theming, Typography, Component guidelines, Accessibility
-Actions/       Button, Toggle, ToggleGroup
-Forms/         Input, InputOTP, TextField, Select, Combobox, MultiSelect, Checkbox, Switch, Slider, Calendar, DatePicker, DateRangePicker, TimePicker
-Data Display/  Card, DataTable, Table, Badge, Avatar, TimeAgo, DescriptionList, FeedItem, Timeline, SeverityDot, CodeBlock, Markdown, DiffViewer, Stepper
-Feedback/      Alert, Progress, Skeleton, Toast
-Navigation/    NavigationMenu, Menubar, Tabs, Breadcrumb, Pagination
-Layout/        AppShell, Accordion, Collapsible, ScrollArea, Separator, Sidebar
-Overlays/      Dialog, Sheet, Popover, Tooltip, DropdownMenu, CommandPalette, ContextMenu, HoverCard
-Patterns/      Form tooling, ConfirmDialog, EmptyState, PageHeader
+Foundations/   Introduction, Installation, Theming, Typography, Component guidelines, Documenting components, Accessibility
+Actions/       Button, CopyButton, ReactionBar, SplitButton, Toggle, ToggleGroup
+Forms/         Form Tooling, Calendar, Checkbox, CheckboxField, Combobox, DatePicker, DateRangePicker, EmailInput, FileUpload, InlineEdit, Input, InputOTP, Label, MultiSelect, RadioGroup, Select, SelectField, Slider, Switch, TagsInput, TextField, Textarea, TextareaField, TimePicker
+Data Display/  Attachments, Avatar, AvatarGroup, Badge, Card, CodeBlock, DataTable, DescriptionList, DiffViewer, FeedItem, Kbd, Markdown, MetricTile, SeverityDot, Stepper, Table, TimeAgo, Timeline, TreeView, UserChip
+Feedback/      Alert, Loader, Progress, Skeleton, Spinner, Toast
+Navigation/    Breadcrumb, Menubar, NavigationMenu, Pagination, Tabs
+Layout/        Accordion, AppShell, Collapsible, ScrollArea, Separator, Sidebar
+Overlays/      CommandPalette, ContextMenu, Dialog, DropdownMenu, HoverCard, Lightbox, Popover, Sheet, Tooltip
+Patterns/      ApprovalBar, CommentThread, ConfirmDialog, EmptyState, PageHeader
+Chat/          Overview, Actions, Approval Request, Attachments, Composer, Loader, Message, Reasoning, Sources, Suggestions, Tool Call, Viewport
 ```
 
 Stories are co-located `*.stories.svelte` files using `defineMeta` and `tags: ['autodocs']`. Each component gets:
 
-- a default story;
-- every variant and size;
+- a primary story first, then variants, sizes, states, composition, and edge cases;
+- a co-located `<component>.docs.md` imported as raw Markdown into the autodocs description;
+- JSDoc on public props so the Controls table carries meaningful descriptions;
 - disabled, loading, error, and empty states where relevant;
 - light and dark checks;
-- `play` functions for keyboard and overlay behaviour.
+- `play` functions for keyboard and overlay behaviour that is not obvious from a static render.
 
-MDX docs pages cover Introduction, Installation, Theming, Typography, Accessibility, Component guidelines, and Form tooling. Component API tables come from autodocs.
+MDX pages cover Introduction, Installation, Theming, Typography, Accessibility, Component guidelines, Documenting components, and Form Tooling. Component API tables come from autodocs.
 
 ## 10. Testing and package validation
 
@@ -747,6 +749,7 @@ Done when `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm test`, and `pnpm packag
 - `0.6.0` complete: formatting utilities, TimeAgo, DescriptionList, FeedItem, Badge status tones and counts, SeverityDot.
 - `0.7.0` complete: DataTable virtualization, selection, and states; CodeBlock extensions; diff parsing and DiffViewer; Stepper; ApprovalBar; ChatApprovalRequest; CommentThread.
 - `0.8.0` complete: UserChip, MetricTile, Timeline, and InputOTP.
+- Documentation polish in progress: per-component docs, API consistency fixes, story interaction coverage, and story navigation cleanup.
 - Later: charts, layout blocks, FilterBar, MentionInput, and GridLayout, evaluated against concrete consumer surfaces.
 
 ## 13. Risks and mitigations
@@ -772,6 +775,8 @@ Done when `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm test`, and `pnpm packag
 - Light and dark verified.
 - Keyboard, focus, and a11y verified.
 - Stories for default, variants, sizes, states, and edge cases, with `play` tests for interaction.
+- A co-located `<component>.docs.md` with usage, composition, accessibility, and related-component guidance.
+- JSDoc on every public prop, event, and item field.
 - Exported from the family barrel with `Props` and variant types.
 - No `any`, no nested ternaries, no hardcoded colours.
 - `pnpm check`, `pnpm lint`, and `pnpm test` pass.
