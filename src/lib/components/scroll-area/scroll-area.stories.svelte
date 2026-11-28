@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './scroll-area.docs.md?raw';
 	import ScrollArea, { type Props as ScrollAreaProps } from './scroll-area.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: ScrollArea,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
