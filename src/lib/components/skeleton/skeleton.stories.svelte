@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './skeleton.docs.md?raw';
 	import Skeleton from './skeleton.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: Skeleton,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
