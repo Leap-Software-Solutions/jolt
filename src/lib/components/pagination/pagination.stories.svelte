@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './pagination.docs.md?raw';
 	import Pagination, { type Props as PaginationProps } from './pagination.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: Pagination,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
