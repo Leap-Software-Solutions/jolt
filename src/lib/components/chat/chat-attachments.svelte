@@ -2,11 +2,17 @@
 	import type { ChatAttachment } from './types.js';
 
 	export type Props = {
+		/** Attachments shown in the list. */
 		attachments: ChatAttachment[];
+		/** Whether attachments can be removed. */
 		removable?: boolean;
+		/** Called when an item is removed. */
 		onRemove?: (attachment: ChatAttachment) => void;
+		/** Accessible label for the remove action. */
 		removeLabel?: string;
+		/** Whether previews are enabled. */
 		preview?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

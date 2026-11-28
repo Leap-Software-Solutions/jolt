@@ -4,6 +4,7 @@
 	export type Props = {
 		/** The timestamp to describe relative to the current time. */
 		date: DateInput;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

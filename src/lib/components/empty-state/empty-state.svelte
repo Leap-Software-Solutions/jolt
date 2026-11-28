@@ -2,11 +2,17 @@
 	import type { Component, Snippet } from 'svelte';
 
 	export type Props = {
+		/** Title shown in the header. */
 		title: string;
+		/** Supporting description. */
 		description?: string;
+		/** Icon rendered with the component. */
 		icon?: Component<{ class?: string }>;
+		/** Additional classes for the icon. */
 		iconClass?: string;
+		/** Renders the empty-state action. */
 		action?: Snippet;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

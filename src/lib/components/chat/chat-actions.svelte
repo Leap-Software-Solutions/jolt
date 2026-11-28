@@ -2,20 +2,35 @@
 	export type ChatFeedback = 'up' | 'down';
 
 	export type Props = {
+		/** Text copied by the copy action. */
 		content?: string;
+		/** Current feedback selection. */
 		feedback?: ChatFeedback | null;
+		/** Called after a value is copied. */
 		onCopy?: (content: string) => void;
+		/** Called when copying fails. */
 		onCopyError?: (error: unknown) => void;
+		/** Called when the response is regenerated. */
 		onRegenerate?: () => void;
+		/** Called when feedback is submitted. */
 		onFeedback?: (feedback: ChatFeedback) => void;
+		/** Accessible label for the copy action. */
 		copyLabel?: string;
+		/** Announcement shown after copying. */
 		copiedLabel?: string;
+		/** Announcement shown when copying fails. */
 		copyErrorLabel?: string;
+		/** Accessible label for the regenerate action. */
 		regenerateLabel?: string;
+		/** Accessible label for positive feedback. */
 		feedbackUpLabel?: string;
+		/** Accessible label for negative feedback. */
 		feedbackDownLabel?: string;
+		/** Accessible label for the feedback group. */
 		feedbackGroupLabel?: string;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

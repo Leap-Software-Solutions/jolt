@@ -5,13 +5,21 @@
 	export type DialogTriggerProps = Record<string, unknown>;
 
 	export type Props = {
+		/** Controls whether the surface is open. */
 		open?: boolean;
+		/** Called when the open state changes. */
 		onOpenChange?: DialogRootProps['onOpenChange'];
+		/** Title shown in the header. */
 		title: string;
+		/** Supporting description. */
 		description?: string;
+		/** Trigger renderer. */
 		trigger?: Snippet<[DialogTriggerProps]>;
+		/** Main content. */
 		children?: Snippet;
+		/** Footer content. */
 		footer?: Snippet;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

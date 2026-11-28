@@ -1,6 +1,8 @@
 <script lang="ts" module>
 	export type Props = {
+		/** Visible label. */
 		label?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

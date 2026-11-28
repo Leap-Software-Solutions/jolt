@@ -4,15 +4,25 @@
 	export type CollapsibleTriggerProps = Record<string, unknown>;
 
 	export type Props = {
+		/** Visible label. */
 		label?: string;
+		/** Trigger renderer. */
 		trigger?: Snippet<[CollapsibleTriggerProps]>;
+		/** Main content. */
 		children?: Snippet;
+		/** Controls whether the surface is open. */
 		open?: boolean;
+		/** Called when the open state changes. */
 		onOpenChange?: (open: boolean) => void;
+		/** Called after the open transition completes. */
 		onOpenChangeComplete?: (open: boolean) => void;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the trigger. */
 		triggerClass?: string;
+		/** Additional classes for the content region. */
 		contentClass?: string;
 	};
 </script>

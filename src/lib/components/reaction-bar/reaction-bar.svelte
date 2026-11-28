@@ -8,11 +8,17 @@
 	};
 
 	export type Props = {
+		/** Reactions shown in the bar. */
 		reactions?: Reaction[];
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for each item. */
 		itemClass?: string;
+		/** Called when reactions change. */
 		onReactionsChange?: (reactions: Reaction[]) => void;
 	};
 </script>

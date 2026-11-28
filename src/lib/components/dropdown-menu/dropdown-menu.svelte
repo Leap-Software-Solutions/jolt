@@ -28,15 +28,25 @@
 	export type DropdownMenuSide = 'top' | 'right' | 'bottom' | 'left';
 
 	export type Props = {
+		/** Items rendered by the component. */
 		items: DropdownMenuEntry[];
+		/** Trigger renderer. */
 		trigger: Snippet<[DropdownMenuTriggerProps]>;
+		/** Controls whether the surface is open. */
 		open?: boolean;
+		/** Called when the open state changes. */
 		onOpenChange?: (open: boolean) => void;
+		/** Preferred alignment against the trigger. */
 		align?: DropdownMenuAlign;
+		/** Preferred side of the trigger. */
 		side?: DropdownMenuSide;
+		/** Offset from the trigger. */
 		sideOffset?: number;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for submenu content. */
 		subContentClass?: string;
+		/** Additional classes for each item. */
 		itemClass?: string;
 	};
 </script>

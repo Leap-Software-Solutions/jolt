@@ -2,9 +2,13 @@
 	import type { ChatSource } from './types.js';
 
 	export type Props = {
+		/** Sources cited by the response. */
 		sources: ChatSource[];
+		/** Title shown in the header. */
 		title?: string;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

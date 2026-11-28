@@ -2,20 +2,35 @@
 	import type { Snippet } from 'svelte';
 
 	export type Props = {
+		/** Current value. */
 		value?: string;
+		/** Placeholder shown before a value is entered. */
 		placeholder?: string;
+		/** Accessible label for the composer input. */
 		inputLabel?: string;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Shows the loading state. */
 		loading?: boolean;
+		/** Maximum number of characters. */
 		maxLength?: number;
+		/** Maximum height of the textarea in pixels. */
 		maxHeight?: number;
+		/** Accessible label for the send action. */
 		sendLabel?: string;
+		/** Accessible label for the stop action. */
 		stopLabel?: string;
+		/** Called with the submitted text and attachments. */
 		onSend?: (value: string) => void;
+		/** Called when generation is stopped. */
 		onStop?: () => void;
+		/** Called when files are added. */
 		onFiles?: (files: File[]) => void;
+		/** Renders controls beside the composer. */
 		toolbar?: Snippet;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the textarea. */
 		textareaClass?: string;
 	};
 </script>

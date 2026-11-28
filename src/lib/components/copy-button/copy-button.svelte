@@ -2,18 +2,31 @@
 	import type { ButtonSize, ButtonVariant } from '../button/index.js';
 
 	export type Props = {
+		/** Current value. */
 		value: string;
+		/** Visible label. */
 		label?: string;
+		/** Accessible label for the copy action. */
 		copyLabel?: string;
+		/** Announcement shown after copying. */
 		copiedLabel?: string;
+		/** Announcement shown when copying fails. */
 		errorLabel?: string;
+		/** Announcement shown when clipboard access is unavailable. */
 		unavailableLabel?: string;
+		/** Visual treatment. */
 		variant?: ButtonVariant;
+		/** Visual size. */
 		size?: ButtonSize;
+		/** Time in milliseconds before the copied state resets. */
 		timeout?: number;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Called after a value is copied. */
 		onCopy?: (value: string) => void;
+		/** Called when copying fails. */
 		onError?: (error: unknown) => void;
 	};
 </script>

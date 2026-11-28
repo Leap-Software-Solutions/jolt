@@ -4,24 +4,43 @@
 	import type { ChatMessageData } from './types.js';
 
 	export type Props = {
+		/** Messages shown in the conversation. */
 		messages: ChatMessageData[];
+		/** Current value. */
 		value?: string;
+		/** Placeholder shown before a value is entered. */
 		placeholder?: string;
+		/** Accessible label for the composer input. */
 		inputLabel?: string;
+		/** Shows the loading state. */
 		loading?: boolean;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Rendered when there are no items to show. */
 		empty?: Snippet;
+		/** Renders one message. */
 		message?: Snippet<[ChatMessageData]>;
+		/** Renders controls beside the composer. */
 		toolbar?: Snippet;
+		/** Called with the submitted text and attachments. */
 		onSend?: (value: string) => void;
+		/** Called when generation is stopped. */
 		onStop?: () => void;
+		/** Called when files are added. */
 		onFiles?: (files: File[]) => void;
+		/** Called after a value is copied. */
 		onCopy?: (message: ChatMessageData) => void;
+		/** Called when the response is regenerated. */
 		onRegenerate?: (message: ChatMessageData) => void;
+		/** Called when feedback is submitted. */
 		onFeedback?: (message: ChatMessageData, feedback: ChatFeedback) => void;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the viewport. */
 		viewportClass?: string;
+		/** Additional classes for the content region. */
 		contentClass?: string;
 	};
 </script>

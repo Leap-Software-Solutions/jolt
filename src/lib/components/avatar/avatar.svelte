@@ -5,15 +5,25 @@
 	export type AvatarStatus = 'online' | 'away' | 'busy' | 'offline';
 
 	export type Props = {
+		/** Image source. */
 		src?: string;
+		/** Alternative text for the image. */
 		alt: string;
+		/** Fallback initials when no image is available. */
 		initials?: string;
+		/** Renders a custom fallback when no image is available. */
 		fallback?: Snippet;
+		/** Visual size. */
 		size?: AvatarSize;
+		/** Current status. */
 		status?: AvatarStatus;
+		/** Accessible label for the status. */
 		statusLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the avatar image. */
 		imageClass?: string;
+		/** Additional classes for the fallback. */
 		fallbackClass?: string;
 	};
 </script>

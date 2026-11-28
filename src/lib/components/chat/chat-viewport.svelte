@@ -2,11 +2,17 @@
 	import type { Snippet } from 'svelte';
 
 	export type Props = {
+		/** Main content. */
 		children?: Snippet;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Whether the viewport follows new messages. */
 		autoScroll?: boolean;
+		/** Distance from the bottom that still counts as pinned. */
 		stickToBottomThreshold?: number;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the content region. */
 		contentClass?: string;
 	};
 </script>

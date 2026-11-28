@@ -3,11 +3,17 @@
 	import type { DiffViewMode } from './types.js';
 
 	export type Props = {
+		/** Git patch to render. */
 		patch: string;
+		/** Initial diff layout. */
 		view?: DiffViewMode;
+		/** Whether whitespace characters are visible. */
 		showWhitespace?: boolean;
+		/** Language used for syntax highlighting. */
 		language?: string;
+		/** Rendered when there are no items to show. */
 		empty?: Snippet;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

@@ -2,13 +2,21 @@
 	import type { AttachmentItem, AttachmentSize } from './types.js';
 
 	export type Props = {
+		/** Attachment metadata rendered by the chip. */
 		attachment: AttachmentItem;
+		/** Visual size. */
 		size?: AttachmentSize;
+		/** Whether previews are enabled. */
 		preview?: boolean;
+		/** Whether attachments can be removed. */
 		removable?: boolean;
+		/** Called when an attachment preview is requested. */
 		onPreview?: (attachment: AttachmentItem) => void;
+		/** Called when an item is removed. */
 		onRemove?: (attachment: AttachmentItem) => void;
+		/** Accessible label for the remove action. */
 		removeLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

@@ -8,15 +8,25 @@
 	};
 
 	export type Props = {
+		/** ID used for label and description composition. */
 		id: string;
+		/** Visible label. */
 		label?: string;
+		/** Helper text connected to the control. */
 		hint?: string;
+		/** Validation message or failure state. */
 		error?: string;
+		/** Marks the control as required for form submission. */
 		required?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the label. */
 		labelClass?: string;
+		/** Additional classes for the hint. */
 		hintClass?: string;
+		/** Additional classes for the error message. */
 		errorClass?: string;
+		/** Main content. */
 		children: Snippet<[FieldControlProps]>;
 	};
 </script>

@@ -2,10 +2,15 @@
 	import type { Snippet } from 'svelte';
 
 	export type Props = {
+		/** Visible label. */
 		label?: string;
+		/** Duration label or value. */
 		duration?: string;
+		/** Controls whether the surface is open. */
 		open?: boolean;
+		/** Main content. */
 		children?: Snippet;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

@@ -6,16 +6,27 @@
 	export type PopoverAlign = 'start' | 'center' | 'end';
 
 	export type Props = {
+		/** Trigger renderer. */
 		trigger: Snippet<[PopoverTriggerProps]>;
+		/** Main content. */
 		children?: Snippet;
+		/** Controls whether the surface is open. */
 		open?: boolean;
+		/** Called when the open state changes. */
 		onOpenChange?: (open: boolean) => void;
+		/** Preferred side of the trigger. */
 		side?: PopoverSide;
+		/** Preferred alignment against the trigger. */
 		align?: PopoverAlign;
+		/** Offset from the trigger. */
 		sideOffset?: number;
+		/** Offset along the alignment axis. */
 		alignOffset?: number;
+		/** Whether focus is trapped inside the popover. */
 		trapFocus?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the content region. */
 		contentClass?: string;
 	};
 </script>

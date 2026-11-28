@@ -2,14 +2,23 @@
 	import type { Snippet } from 'svelte';
 
 	export type Props = {
+		/** Title shown in the header. */
 		title?: string;
+		/** Supporting description. */
 		description?: string;
+		/** Header content. */
 		header?: Snippet;
+		/** Footer content. */
 		footer?: Snippet;
+		/** Main content. */
 		children?: Snippet;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the header. */
 		headerClass?: string;
+		/** Additional classes for the content region. */
 		contentClass?: string;
+		/** Additional classes for the footer. */
 		footerClass?: string;
 	};
 </script>

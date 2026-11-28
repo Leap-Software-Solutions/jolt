@@ -6,16 +6,27 @@
 	export type HoverCardAlign = 'start' | 'center' | 'end';
 
 	export type Props = {
+		/** Trigger renderer. */
 		trigger: Snippet<[HoverCardTriggerProps]>;
+		/** Main content. */
 		children?: Snippet;
+		/** Controls whether the surface is open. */
 		open?: boolean;
+		/** Called when the open state changes. */
 		onOpenChange?: (open: boolean) => void;
+		/** Delay before the card opens. */
 		openDelay?: number;
+		/** Delay before the card closes. */
 		closeDelay?: number;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Preferred side of the trigger. */
 		side?: HoverCardSide;
+		/** Preferred alignment against the trigger. */
 		align?: HoverCardAlign;
+		/** Offset from the trigger. */
 		sideOffset?: number;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

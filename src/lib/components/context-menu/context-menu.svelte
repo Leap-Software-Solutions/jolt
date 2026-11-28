@@ -25,10 +25,15 @@
 	export type ContextMenuTriggerProps = Record<string, unknown>;
 
 	export type Props = {
+		/** Items rendered by the component. */
 		items: ContextMenuEntry[];
+		/** Trigger renderer. */
 		trigger: Snippet<[ContextMenuTriggerProps]>;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for submenu content. */
 		subContentClass?: string;
+		/** Additional classes for each item. */
 		itemClass?: string;
 	};
 </script>

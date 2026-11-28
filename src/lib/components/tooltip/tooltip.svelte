@@ -7,14 +7,23 @@
 	export type TooltipTriggerProps = Record<string, unknown>;
 
 	export type Props = {
+		/** Text shown in the tooltip. */
 		text?: string;
+		/** Trigger renderer. */
 		trigger: Snippet<[TooltipTriggerProps]>;
+		/** Renders rich tooltip content. */
 		content?: Snippet;
+		/** Preferred side of the trigger. */
 		side?: TooltipSide;
+		/** Preferred alignment against the trigger. */
 		align?: TooltipAlign;
+		/** Offset from the trigger. */
 		sideOffset?: number;
+		/** Delay before the tooltip opens. */
 		delay?: number;
+		/** Whether the tooltip closes when the pointer leaves the trigger. */
 		disableHoverableContent?: boolean;
+		/** Additional classes for the content region. */
 		contentClass?: string;
 	};
 </script>

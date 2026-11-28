@@ -8,22 +8,39 @@
 	export type ChatToolApprovalScope = 'once' | 'always';
 
 	export type Props = {
+		/** Tool name shown in the call. */
 		name: string;
+		/** Current status. */
 		status?: ChatToolStatus;
+		/** Summary line shown in the collapsed tool call. */
 		summary?: string;
+		/** Controls whether the surface is open. */
 		open?: boolean;
+		/** Tool call details. */
 		children?: Snippet;
+		/** Supporting text for the approval decision. */
 		approvalDescription?: string;
+		/** Label for the allow action. */
 		allowLabel?: string;
+		/** Label for the always-allow option. */
 		alwaysAllowLabel?: string;
+		/** Label for the deny action. */
 		denyLabel?: string;
+		/** Accessible label for the approval controls. */
 		approvalGroupLabel?: string;
+		/** Accessible label for the allow menu. */
 		allowMenuLabel?: string;
+		/** Accessible label for the approval menu. */
 		approvalMenuLabel?: string;
+		/** Additional allow options. */
 		allowOptions?: MenuEntry[];
+		/** Approval menu entries. */
 		approvalMenu?: MenuEntry[];
+		/** Called when the action is approved. */
 		onApprove?: (scope: ChatToolApprovalScope) => void;
+		/** Called when the tool call is denied. */
 		onDeny?: () => void;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

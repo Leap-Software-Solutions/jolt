@@ -7,24 +7,43 @@
 	export type DateRangePickerWeekStartsOn = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
 	export type Props = {
+		/** Current value. */
 		value?: DateRangeValue;
+		/** Called after the value changes. */
 		onValueChange?: (value: DateRangeValue) => void;
+		/** Controls whether the surface is open. */
 		open?: boolean;
+		/** Called when the open state changes. */
 		onOpenChange?: (open: boolean) => void;
+		/** Placeholder shown before a value is entered. */
 		placeholder?: string;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Accessible label for the calendar. */
 		calendarLabel?: string;
+		/** Minimum accepted value. */
 		minValue?: DateValue;
+		/** Maximum accepted value. */
 		maxValue?: DateValue;
+		/** Minimum number of selected days. */
 		minDays?: number;
+		/** Maximum number of selected days. */
 		maxDays?: number;
+		/** Number of months shown at once. */
 		numberOfMonths?: number;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Whether the control is read-only. */
 		readonly?: boolean;
+		/** Locale used for formatting. */
 		locale?: string;
+		/** First day of the week. */
 		weekStartsOn?: DateRangePickerWeekStartsOn;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the trigger. */
 		triggerClass?: string;
+		/** Additional classes for the content region. */
 		contentClass?: string;
 	};
 </script>

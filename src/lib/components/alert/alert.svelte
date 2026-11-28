@@ -19,12 +19,19 @@
 	export type AlertVariant = VariantProps<typeof alertVariants>['variant'];
 
 	export type Props = {
+		/** Title shown in the header. */
 		title?: string;
+		/** Supporting description. */
 		description?: string;
+		/** Visual treatment. */
 		variant?: AlertVariant;
+		/** Icon rendered with the component. */
 		icon?: Component<{ class?: string }>;
+		/** Additional classes for the icon. */
 		iconClass?: string;
+		/** Main content. */
 		children?: Snippet;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

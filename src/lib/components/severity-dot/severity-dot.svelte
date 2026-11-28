@@ -10,10 +10,13 @@
 	};
 
 	export type Props = {
+		/** Severity level represented by the dot. */
 		severity: Severity;
 		/** Accessible and optional visible label. Defaults from the severity. */
 		label?: string;
+		/** Whether the severity label is visible. */
 		showLabel?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

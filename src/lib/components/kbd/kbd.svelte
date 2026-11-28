@@ -4,8 +4,11 @@
 	export type KbdSize = 'sm' | 'default';
 
 	export type Props = {
+		/** Visual size. */
 		size?: KbdSize;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Main content. */
 		children?: Snippet;
 	};
 </script>

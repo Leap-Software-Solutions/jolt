@@ -2,9 +2,13 @@
 	export type LoaderSize = 'sm' | 'default' | 'lg';
 
 	export type Props = {
+		/** Visual size. */
 		size?: LoaderSize;
+		/** Visible label. */
 		label?: string;
+		/** Whether the element is decorative. */
 		decorative?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

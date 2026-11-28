@@ -1,9 +1,14 @@
 <script lang="ts" module>
 	export type Props = {
+		/** Suggested prompts shown to the reader. */
 		suggestions: string[];
+		/** Title shown in the header. */
 		title?: string;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Called when an item is selected. */
 		onSelect?: (suggestion: string) => void;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

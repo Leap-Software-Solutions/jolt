@@ -2,14 +2,23 @@
 	import type { AttachmentItem, AttachmentSize } from './types.js';
 
 	export type Props = {
+		/** Attachments shown in the list. */
 		attachments: AttachmentItem[];
+		/** Whether previews are enabled. */
 		preview?: boolean;
+		/** Whether attachments can be removed. */
 		removable?: boolean;
+		/** Called when an item is removed. */
 		onRemove?: (attachment: AttachmentItem) => void;
+		/** Accessible label for the remove action. */
 		removeLabel?: string;
+		/** Visual size. */
 		size?: AttachmentSize;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Accessible label for the preview action. */
 		previewLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

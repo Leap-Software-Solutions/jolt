@@ -9,15 +9,25 @@
 	};
 
 	export type Props = {
+		/** Items rendered by the component. */
 		items: BreadcrumbItem[];
+		/** Maximum number of items before overflow. */
 		maxItems?: number;
+		/** Accessible label for the overflow trigger. */
 		overflowLabel?: string;
+		/** Separator rendered between items. */
 		separator?: string;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for each item. */
 		itemClass?: string;
+		/** Additional classes for links. */
 		linkClass?: string;
+		/** Additional classes for the current breadcrumb. */
 		currentClass?: string;
+		/** Additional classes for separators. */
 		separatorClass?: string;
 	};
 </script>

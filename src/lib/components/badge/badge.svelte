@@ -27,17 +27,33 @@
 	export type BadgeIcon = Component<{ class?: string }>;
 
 	export type BadgeBase = {
+		/** Icon rendered before the label or count. */
 		icon?: BadgeIcon;
+		/** Additional classes for the icon. */
 		iconClass?: string;
+		/** Visual treatment for status or category labels. */
 		variant?: BadgeVariant;
+		/** Whether to show a decorative status dot. */
 		dot?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 
 	export type Props = BadgeBase &
 		(
-			| { label: string; count?: never; maxCount?: never }
-			| { count: number; maxCount?: number; label?: never }
+			| {
+					/** Visible text label. */
+					label: string;
+					count?: never;
+					maxCount?: never;
+			  }
+			| {
+					/** Numeric count to display. */
+					count: number;
+					/** Maximum count before the value becomes `maxCount+`. */
+					maxCount?: number;
+					label?: never;
+			  }
 		);
 </script>
 

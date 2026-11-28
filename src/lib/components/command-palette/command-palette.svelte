@@ -20,13 +20,21 @@
 	};
 
 	export type Props = {
+		/** Controls whether the surface is open. */
 		open?: boolean;
+		/** Called when the open state changes. */
 		onOpenChange?: (open: boolean) => void;
+		/** Groups shown in the component. */
 		groups: CommandPaletteGroup[];
+		/** Trigger renderer. */
 		trigger?: Snippet<[CommandPaletteTriggerProps]>;
+		/** Placeholder shown before a value is entered. */
 		placeholder?: string;
+		/** Text shown when no commands match. */
 		emptyText?: string;
+		/** Title shown in the header. */
 		title?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

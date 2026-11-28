@@ -4,7 +4,9 @@
 	export type DescriptionListItem = {
 		/** Stable key for the row. Falls back to the array index. */
 		id?: string;
+		/** Visible label. */
 		label: string;
+		/** Value rendered for the row. */
 		value: string;
 		/** Show a copy control for the value. */
 		copyable?: boolean;
@@ -15,17 +17,23 @@
 	export type DescriptionListLayout = 'horizontal' | 'stacked';
 
 	export type Props = {
+		/** Items rendered by the component. */
 		items: DescriptionListItem[];
 		/** Label/value arrangement. Horizontal falls back to stacked on narrow screens. */
 		layout?: DescriptionListLayout;
+		/** Shows the loading state. */
 		loading?: boolean;
 		/** Number of skeleton rows while loading. Defaults to the item count, with a minimum of three. */
 		skeletonRows?: number;
 		/** Custom value renderer. Copy controls still use `copyValue` or `value`. */
 		value?: Snippet<[DescriptionListItem]>;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for each row. */
 		rowClass?: string;
+		/** Additional classes for the label. */
 		labelClass?: string;
+		/** Additional classes for the value. */
 		valueClass?: string;
 	};
 </script>

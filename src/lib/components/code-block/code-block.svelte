@@ -1,14 +1,24 @@
 <script lang="ts" module>
 	export type Props = {
+		/** Code to render. */
 		code: string;
+		/** Language used for syntax highlighting. */
 		language?: string;
+		/** Visible label. */
 		label?: string;
+		/** Whether the copy control is shown. */
 		copyable?: boolean;
+		/** Accessible label for the copy action. */
 		copyLabel?: string;
+		/** Announcement shown after copying. */
 		copiedLabel?: string;
+		/** Whether to show the line-number gutter. */
 		showLineNumbers?: boolean;
+		/** Line ranges to highlight. */
 		highlightLines?: number[];
+		/** Whether long lines wrap. */
 		wrap?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

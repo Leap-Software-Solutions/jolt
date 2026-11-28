@@ -3,23 +3,41 @@
 	export type SliderOrientation = 'horizontal' | 'vertical';
 
 	export type Props = {
+		/** Selection type. */
 		type?: SliderType;
+		/** Current value. */
 		value?: number | number[];
+		/** Called after the value changes. */
 		onValueChange?: (value: number | number[]) => void;
+		/** Called when a value is committed. */
 		onValueCommit?: (value: number | number[]) => void;
+		/** Minimum accepted value. */
 		min?: number;
+		/** Maximum accepted value. */
 		max?: number;
+		/** Increment between values. */
 		step?: number | number[];
+		/** Layout direction. */
 		orientation?: SliderOrientation;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Visible label. */
 		label?: string;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Whether the numeric value is visible. */
 		showValue?: boolean;
+		/** Formats the visible value. */
 		formatValue?: (value: number | number[]) => string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the range track. */
 		rangeClass?: string;
+		/** Additional classes for the thumb. */
 		thumbClass?: string;
+		/** Additional classes for the label. */
 		labelClass?: string;
+		/** Additional classes for the value. */
 		valueClass?: string;
 	};
 </script>

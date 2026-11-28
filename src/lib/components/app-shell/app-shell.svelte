@@ -2,12 +2,19 @@
 	import type { Snippet } from 'svelte';
 
 	export type Props = {
+		/** Sidebar rendered next to the content. */
 		sidebar?: Snippet;
+		/** Header content. */
 		header?: Snippet;
+		/** Main content. */
 		children?: Snippet;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the sidebar. */
 		sidebarClass?: string;
+		/** Additional classes for the header. */
 		headerClass?: string;
+		/** Additional classes for the content region. */
 		contentClass?: string;
 	};
 </script>

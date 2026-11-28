@@ -12,19 +12,33 @@
 	export type TabsActivationMode = 'automatic' | 'manual';
 
 	export type Props = {
+		/** Items rendered by the component. */
 		items: TabsItem[];
+		/** Current value. */
 		value?: string;
+		/** Called after the value changes. */
 		onValueChange?: (value: string) => void;
+		/** Layout direction. */
 		orientation?: TabsOrientation;
+		/** Whether tabs activate manually or automatically. */
 		activationMode?: TabsActivationMode;
+		/** Whether keyboard navigation wraps. */
 		loop?: boolean;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the list. */
 		listClass?: string;
+		/** Additional classes for the trigger. */
 		triggerClass?: string;
+		/** Additional classes for the content region. */
 		contentClass?: string;
+		/** Trigger renderer. */
 		trigger?: Snippet<[TabsItem]>;
+		/** Renders the content for the active item. */
 		content?: Snippet<[TabsItem]>;
 	};
 </script>

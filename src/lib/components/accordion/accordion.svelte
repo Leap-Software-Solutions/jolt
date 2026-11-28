@@ -14,19 +14,33 @@
 	export type AccordionHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
 	export type Props = {
+		/** Items rendered by the component. */
 		items: AccordionItem[];
+		/** Selection type. */
 		type?: AccordionType;
+		/** Current value. */
 		value?: string | string[];
+		/** Called after the value changes. */
 		onValueChange?: (value: string | string[]) => void;
+		/** Layout direction. */
 		orientation?: AccordionOrientation;
+		/** Heading level used for accordion trigger labels. */
 		headingLevel?: AccordionHeadingLevel;
+		/** Whether keyboard navigation wraps. */
 		loop?: boolean;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for each item. */
 		itemClass?: string;
+		/** Additional classes for the trigger. */
 		triggerClass?: string;
+		/** Additional classes for the content region. */
 		contentClass?: string;
+		/** Trigger renderer. */
 		trigger?: Snippet<[AccordionItem]>;
+		/** Renders custom body content for each item. */
 		content?: Snippet<[AccordionItem]>;
 	};
 </script>

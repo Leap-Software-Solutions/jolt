@@ -1,19 +1,34 @@
 <script lang="ts" module>
 	export type Props = {
+		/** Whether the control is checked. */
 		checked?: boolean;
+		/** Whether the checkbox is in an indeterminate state. */
 		indeterminate?: boolean;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Marks the control as required for form submission. */
 		required?: boolean;
+		/** Name used for form submission. */
 		name?: string;
+		/** Current value. */
 		value?: string;
+		/** Visible label. */
 		label?: string;
+		/** Supporting description. */
 		description?: string;
+		/** IDs of helper text connected through aria-describedby. */
 		describedBy?: string;
+		/** Applies the invalid state and exposes aria-invalid. */
 		invalid?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the label. */
 		labelClass?: string;
+		/** Additional classes for the description. */
 		descriptionClass?: string;
+		/** Called when the checked state changes. */
 		onCheckedChange?: (checked: boolean) => void;
+		/** Called when the indeterminate state changes. */
 		onIndeterminateChange?: (indeterminate: boolean) => void;
 	};
 </script>

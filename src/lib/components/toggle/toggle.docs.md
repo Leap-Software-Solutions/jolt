@@ -6,7 +6,7 @@
 <Toggle bind:pressed ariaLabel="Bold">Bold</Toggle>
 ```
 
-Use `default` for an unframed toolbar control and `outline` when the control needs a visible boundary. The `sm`, `default`, and `lg` sizes share the button height scale; `ariaLabel` is required for icon-only content.
+Use `default` for an unframed toolbar control and `outline` when the control needs a visible boundary. The `sm`, `default`, and `lg` sizes share the button height scale; `ariaLabel` is required for icon-only content. `triggerProps` forwards attributes when Toggle is used as the trigger for another primitive.
 
 ## Accessibility
 

@@ -2,8 +2,11 @@
 	export type SpinnerSize = 'sm' | 'default' | 'lg';
 
 	export type Props = {
+		/** Visual size. */
 		size?: SpinnerSize;
+		/** Visible label. */
 		label?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

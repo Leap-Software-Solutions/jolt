@@ -5,12 +5,19 @@
 	export type ScrollAreaType = 'hover' | 'scroll' | 'auto' | 'always';
 
 	export type Props = {
+		/** Layout direction. */
 		orientation?: ScrollAreaOrientation;
+		/** Scrollbar visibility mode. */
 		type?: ScrollAreaType;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the viewport. */
 		viewportClass?: string;
+		/** Additional classes for the scrollbar. */
 		scrollbarClass?: string;
+		/** Additional classes for the thumb. */
 		thumbClass?: string;
+		/** Main content. */
 		children?: Snippet;
 	};
 </script>

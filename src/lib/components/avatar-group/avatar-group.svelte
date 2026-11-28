@@ -10,11 +10,17 @@
 	};
 
 	export type Props = {
+		/** Items rendered by the component. */
 		items: AvatarGroupItem[];
+		/** Maximum accepted value. */
 		max?: number;
+		/** Visual size. */
 		size?: AvatarSize;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for each avatar. */
 		avatarClass?: string;
 	};
 </script>

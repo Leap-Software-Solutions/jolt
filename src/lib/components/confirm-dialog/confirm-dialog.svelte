@@ -6,16 +6,27 @@
 	export type ConfirmDialogVariant = 'default' | 'destructive';
 
 	export type Props = {
+		/** Controls whether the surface is open. */
 		open?: boolean;
+		/** Called when the open state changes. */
 		onOpenChange?: AlertDialogRootProps['onOpenChange'];
+		/** Title shown in the header. */
 		title: string;
+		/** Supporting description. */
 		description?: string;
+		/** Label for the confirm action. */
 		confirmLabel?: string;
+		/** Accessible label for the cancel action. */
 		cancelLabel?: string;
+		/** Visual treatment. */
 		variant?: ConfirmDialogVariant;
+		/** Called when the action is confirmed. */
 		onConfirm?: () => void;
+		/** Trigger renderer. */
 		trigger?: Snippet<[ConfirmDialogTriggerProps]>;
+		/** Main content. */
 		children?: Snippet;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

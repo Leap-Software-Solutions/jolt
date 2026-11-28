@@ -2,19 +2,33 @@
 	export type PaginationOrientation = 'horizontal' | 'vertical';
 
 	export type Props = {
+		/** Total number of items. */
 		count: number;
+		/** Number of items per page. */
 		perPage?: number;
+		/** Current page number. */
 		page?: number;
+		/** Called when the page changes. */
 		onPageChange?: (page: number) => void;
+		/** Number of pages shown around the current page. */
 		siblingCount?: number;
+		/** Whether keyboard navigation wraps. */
 		loop?: boolean;
+		/** Layout direction. */
 		orientation?: PaginationOrientation;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Accessible label for the previous page. */
 		prevLabel?: string;
+		/** Accessible label for the next page. */
 		nextLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for pagination buttons. */
 		buttonClass?: string;
+		/** Additional classes for the active page. */
 		activeClass?: string;
+		/** Additional classes for the overflow indicator. */
 		ellipsisClass?: string;
 	};
 </script>

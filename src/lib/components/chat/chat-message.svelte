@@ -4,16 +4,27 @@
 	import type { ChatMessageStatus, ChatRole } from './types.js';
 
 	export type Props = {
+		/** Semantic role of the content. */
 		role?: ChatRole;
+		/** Display name for the message author. */
 		name?: string;
+		/** Image source for the avatar. */
 		avatarSrc?: string;
+		/** Fallback initials when no image is available. */
 		initials?: string;
+		/** Point in time shown by the component. */
 		timestamp?: DateInput;
+		/** Current status. */
 		status?: ChatMessageStatus;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Custom action content. */
 		actions?: Snippet;
+		/** Message content. */
 		children?: Snippet;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the message bubble. */
 		bubbleClass?: string;
 	};
 </script>

@@ -1,14 +1,24 @@
 <script lang="ts" module>
 	export type Props = {
+		/** Files selected by the reader. */
 		files?: File[];
+		/** Accepted file types. */
 		accept?: string;
+		/** Whether several files can be selected. */
 		multiple?: boolean;
+		/** Maximum file size in bytes. */
 		maxSize?: number;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Visible label. */
 		label?: string;
+		/** Supporting description. */
 		description?: string;
+		/** Called when the selected files change. */
 		onFilesChange?: (files: File[]) => void;
+		/** Whether previews are enabled. */
 		preview?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

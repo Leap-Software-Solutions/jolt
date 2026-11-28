@@ -1,16 +1,28 @@
 <script lang="ts" module>
 	export type Props = {
+		/** Current value. */
 		value?: string;
+		/** Whether the field starts in edit mode. */
 		editing?: boolean;
+		/** Placeholder shown before a value is entered. */
 		placeholder: string;
+		/** Accessible label when no visible label is present. */
 		ariaLabel: string;
+		/** Whether the editor accepts multiple lines. */
 		multiline?: boolean;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Accessible label for entering edit mode. */
 		editLabel?: string;
+		/** Accessible label for saving. */
 		saveLabel?: string;
+		/** Accessible label for the cancel action. */
 		cancelLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the input. */
 		inputClass?: string;
+		/** Called after the value changes. */
 		onValueChange?: (value: string) => void;
 	};
 </script>

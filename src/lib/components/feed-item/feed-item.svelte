@@ -2,15 +2,21 @@
 	import type { Snippet } from 'svelte';
 
 	export type Props = {
+		/** Title shown in the header. */
 		title: string;
+		/** Supporting metadata. */
 		meta?: string;
+		/** Content rendered before the main row. */
 		leading?: Snippet;
+		/** Content rendered after the main row. */
 		trailing?: Snippet;
+		/** Whether the row is marked unread. */
 		unread?: boolean;
 		/** Renders the row as a link. Takes precedence over `onActivate`. */
 		href?: string;
 		/** Renders the row as a button. */
 		onActivate?: () => void;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

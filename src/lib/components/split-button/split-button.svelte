@@ -7,16 +7,27 @@
 	export type SplitButtonAlign = 'start' | 'center' | 'end';
 
 	export type Props = {
+		/** Visible label. */
 		label: string;
+		/** Items rendered by the component. */
 		items: MenuEntry[];
+		/** Called when the primary action is triggered. */
 		onAction?: () => void;
+		/** Visual treatment. */
 		variant?: SplitButtonVariant;
+		/** Visual size. */
 		size?: SplitButtonSize;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Preferred alignment against the trigger. */
 		align?: SplitButtonAlign;
+		/** Accessible label for the menu trigger. */
 		menuLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the primary action. */
 		mainClass?: string;
+		/** Additional classes for the menu trigger. */
 		menuClass?: string;
 	};
 </script>

@@ -4,14 +4,23 @@
 		'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'top-center' | 'bottom-center';
 
 	export type Props = {
+		/** Placement of the surface. */
 		position?: ToastPosition;
+		/** Visual theme. */
 		theme?: ToastTheme;
+		/** Duration label or value. */
 		duration?: number;
+		/** Whether the close control is shown. */
 		closeButton?: boolean;
+		/** Number of toasts kept visible. */
 		visibleToasts?: number;
+		/** Whether the toast stack is expanded. */
 		expand?: boolean;
+		/** Offset from the viewport edge. */
 		offset?: number | string;
+		/** Offset from the viewport edge on mobile. */
 		mobileOffset?: number | string;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

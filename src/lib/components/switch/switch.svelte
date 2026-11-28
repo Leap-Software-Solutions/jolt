@@ -1,16 +1,28 @@
 <script lang="ts" module>
 	export type Props = {
+		/** Whether the control is checked. */
 		checked?: boolean;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Marks the control as required for form submission. */
 		required?: boolean;
+		/** Name used for form submission. */
 		name?: string;
+		/** Current value. */
 		value?: string;
+		/** Visible label. */
 		label?: string;
+		/** Supporting description. */
 		description?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the switch. */
 		switchClass?: string;
+		/** Additional classes for the label. */
 		labelClass?: string;
+		/** Additional classes for the description. */
 		descriptionClass?: string;
+		/** Called when the checked state changes. */
 		onCheckedChange?: (checked: boolean) => void;
 	};
 </script>

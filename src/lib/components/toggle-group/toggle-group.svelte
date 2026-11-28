@@ -15,18 +15,31 @@
 	export type ToggleGroupOrientation = 'horizontal' | 'vertical';
 
 	export type Props = {
+		/** Items rendered by the component. */
 		items: ToggleGroupItem[];
+		/** Selection type. */
 		type?: ToggleGroupType;
+		/** Current value. */
 		value?: string | string[];
+		/** Called after the value changes. */
 		onValueChange?: (value: string | string[]) => void;
+		/** Visual treatment. */
 		variant?: ToggleGroupVariant;
+		/** Visual size. */
 		size?: ToggleGroupSize;
+		/** Layout direction. */
 		orientation?: ToggleGroupOrientation;
+		/** Whether keyboard navigation wraps. */
 		loop?: boolean;
+		/** Whether arrow keys move focus between items. */
 		rovingFocus?: boolean;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for each item. */
 		itemClass?: string;
 	};
 </script>

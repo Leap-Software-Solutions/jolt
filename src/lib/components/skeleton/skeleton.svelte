@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	export type Props = {
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

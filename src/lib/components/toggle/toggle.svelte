@@ -8,14 +8,23 @@
 	export type { ToggleSize, ToggleVariant } from './toggle-variants.js';
 
 	export type Props = {
+		/** Whether the control is pressed. */
 		pressed?: boolean;
+		/** Called when the pressed state changes. */
 		onPressedChange?: (pressed: boolean) => void;
+		/** Visual treatment. */
 		variant?: ToggleVariantValue;
+		/** Visual size. */
 		size?: ToggleSizeValue;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Native button type. */
 		type?: 'button' | 'submit' | 'reset';
+		/** Main content. */
 		children?: Snippet;
+		/** Additional classes for the outer element. */
 		class?: string;
 		/** Attributes supplied by a trigger composition such as Tooltip. */
 		triggerProps?: Record<string, unknown>;

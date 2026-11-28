@@ -12,21 +12,37 @@
 	export type RadioGroupOrientation = 'horizontal' | 'vertical';
 
 	export type Props = {
+		/** Items rendered by the component. */
 		items: RadioGroupItem[];
+		/** Current value. */
 		value?: string;
+		/** Called after the value changes. */
 		onValueChange?: (value: string) => void;
+		/** Layout direction. */
 		orientation?: RadioGroupOrientation;
+		/** Whether keyboard navigation wraps. */
 		loop?: boolean;
+		/** Disables the control. */
 		disabled?: boolean;
+		/** Marks the control as required for form submission. */
 		required?: boolean;
+		/** Whether the control is read-only. */
 		readonly?: boolean;
+		/** Name used for form submission. */
 		name?: string;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for each item. */
 		itemClass?: string;
+		/** Additional classes for the radio control. */
 		controlClass?: string;
+		/** Additional classes for the label. */
 		labelClass?: string;
+		/** Additional classes for the description. */
 		descriptionClass?: string;
+		/** Renders one item. */
 		item?: Snippet<[RadioGroupItem]>;
 	};
 </script>

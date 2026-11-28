@@ -1,7 +1,10 @@
 <script lang="ts" module>
 	export type Props = {
+		/** Layout direction. */
 		orientation?: 'horizontal' | 'vertical';
+		/** Whether the element is decorative. */
 		decorative?: boolean;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

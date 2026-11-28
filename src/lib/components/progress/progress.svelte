@@ -1,15 +1,26 @@
 <script lang="ts" module>
 	export type Props = {
+		/** Current value. */
 		value?: number | null;
+		/** Minimum accepted value. */
 		min?: number;
+		/** Maximum accepted value. */
 		max?: number;
+		/** Visible label. */
 		label?: string;
+		/** Accessible label when no visible label is present. */
 		ariaLabel?: string;
+		/** Whether the numeric value is visible. */
 		showValue?: boolean;
+		/** Formats the visible value. */
 		formatValue?: (value: number) => string;
+		/** Additional classes for the outer element. */
 		class?: string;
+		/** Additional classes for the progress bar. */
 		barClass?: string;
+		/** Additional classes for the label. */
 		labelClass?: string;
+		/** Additional classes for the value. */
 		valueClass?: string;
 	};
 </script>
