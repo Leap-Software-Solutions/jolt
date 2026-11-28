@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './chat-reasoning.docs.md?raw';
 	import ChatReasoning from './chat-reasoning.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: ChatReasoning,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
