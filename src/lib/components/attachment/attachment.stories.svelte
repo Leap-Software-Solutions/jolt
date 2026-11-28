@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './attachment.docs.md?raw';
 	import Attachment from './attachment.svelte';
 	import AttachmentList from './attachment-list.svelte';
 	import type { AttachmentItem } from './types.js';
@@ -9,6 +10,9 @@
 		component: AttachmentList,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
