@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './time-picker.docs.md?raw';
 	import TimePicker from './time-picker.svelte';
 	import type { Props as TimePickerProps } from './types.js';
 
@@ -8,6 +9,9 @@
 		component: TimePicker,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
