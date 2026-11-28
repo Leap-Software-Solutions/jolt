@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './input-otp.docs.md?raw';
 	import InputOTP from './input-otp.svelte';
 	import type { Props as InputOTPProps } from './types.js';
 
@@ -8,6 +9,9 @@
 		component: InputOTP,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
