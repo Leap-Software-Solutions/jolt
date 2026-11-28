@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './markdown.docs.md?raw';
 	import Markdown from './markdown.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: Markdown,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
