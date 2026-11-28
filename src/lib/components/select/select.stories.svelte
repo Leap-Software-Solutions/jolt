@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './select.docs.md?raw';
 	import type { Component } from 'svelte';
 	import Select from './select.svelte';
 	import type { Props as SelectProps, SelectItem } from './types.js';
@@ -29,6 +30,9 @@
 		component: SelectString,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
