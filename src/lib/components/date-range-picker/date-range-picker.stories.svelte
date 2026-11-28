@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { getLocalTimeZone, today } from '@internationalized/date';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './date-range-picker.docs.md?raw';
 	import DateRangePicker, { type Props as DateRangePickerProps } from './date-range-picker.svelte';
 
 	const start = today(getLocalTimeZone());
@@ -11,6 +12,9 @@
 		component: DateRangePicker,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
