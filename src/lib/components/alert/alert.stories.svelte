@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { CircleAlertIcon, InfoIcon } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './alert.docs.md?raw';
 	import type { Props as AlertProps } from './alert.svelte';
 	import Alert from './alert.svelte';
 
@@ -11,6 +12,9 @@
 		component: Alert,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		argTypes: {
