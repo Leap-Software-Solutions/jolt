@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { BellIcon, SettingsIcon, UserIcon } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './tabs.docs.md?raw';
 	import type { TabsItem } from './tabs.svelte';
 	import Tabs from './tabs.svelte';
 
@@ -22,6 +23,9 @@
 		component: Tabs,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
