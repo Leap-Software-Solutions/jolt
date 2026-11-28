@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './reaction-bar.docs.md?raw';
 	import type { Props as ReactionBarProps, Reaction } from './reaction-bar.svelte';
 	import ReactionBar from './reaction-bar.svelte';
 
@@ -8,6 +9,9 @@
 		component: ReactionBar,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
