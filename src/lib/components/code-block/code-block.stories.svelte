@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './code-block.docs.md?raw';
 	import CodeBlock from './code-block.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: CodeBlock,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
