@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { CopyIcon, EllipsisIcon, PencilIcon, SettingsIcon, TrashIcon } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './dropdown-menu.docs.md?raw';
 	import type { DropdownMenuEntry } from './dropdown-menu.svelte';
 	import DropdownMenu from './dropdown-menu.svelte';
 
@@ -9,6 +10,9 @@
 		component: DropdownMenu,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
