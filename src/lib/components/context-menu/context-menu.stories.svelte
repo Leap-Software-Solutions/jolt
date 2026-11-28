@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { Copy, Pencil, Trash } from '@lucide/svelte';
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './context-menu.docs.md?raw';
 	import type { ContextMenuEntry } from './context-menu.svelte';
 	import ContextMenu from './context-menu.svelte';
 
@@ -16,6 +17,9 @@
 		component: ContextMenu,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
