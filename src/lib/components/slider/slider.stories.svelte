@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './slider.docs.md?raw';
 	import type { Props as SliderProps } from './slider.svelte';
 	import Slider from './slider.svelte';
 
@@ -8,6 +9,9 @@
 		component: Slider,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
