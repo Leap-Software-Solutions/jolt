@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './chat-approval-request.docs.md?raw';
 	import type { ApprovalActionContext } from '../approval-bar/index.js';
 	import { Button } from '../button/index.js';
 	import type { Props as ChatApprovalRequestProps } from './chat-approval-request.svelte';
@@ -10,6 +11,9 @@
 		component: ChatApprovalRequest,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
