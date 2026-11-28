@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './data-table.docs.md?raw';
 	import type { Component } from 'svelte';
 	import type { DataTableColumn, Props as DataTableProps } from './data-table.svelte';
 	import DataTable from './data-table.svelte';
@@ -36,6 +37,9 @@
 		component: DataTableEngineers,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
