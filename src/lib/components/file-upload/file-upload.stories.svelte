@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './file-upload.docs.md?raw';
 	import FileUpload from './file-upload.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: FileUpload,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 	});
