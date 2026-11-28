@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import componentDocs from './chat-actions.docs.md?raw';
 	import ChatActions from './chat-actions.svelte';
 
 	const { Story } = defineMeta({
@@ -7,6 +8,9 @@
 		component: ChatActions,
 		tags: ['autodocs'],
 		parameters: {
+			docs: {
+				description: { component: componentDocs },
+			},
 			layout: 'centered',
 		},
 		args: {
