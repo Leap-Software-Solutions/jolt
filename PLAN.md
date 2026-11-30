@@ -1,6 +1,6 @@
 # Jolt — Leap design system plan
 
-Status: active — `0.8.0` published; documentation polish in progress
+Status: active — `0.9.0` published
 Package: `@leap-online/jolt`
 License: MIT
 Repo: `~/projects/leap/jolt`
@@ -129,7 +129,7 @@ Shared types (`WithElementRef`, item unions used by more than one component) liv
 ```json
 {
 	"name": "@leap-online/jolt",
-	"version": "0.8.0",
+	"version": "0.9.0",
 	"license": "MIT",
 	"type": "module",
 	"engines": { "node": ">=24" },
@@ -546,6 +546,7 @@ Generic components use Svelte 5 `<script lang="ts" generics="T">` and export `Pr
 | 8. Consumer data foundations | Formatting utilities, TimeAgo, DescriptionList, FeedItem, Badge status tones and counts, SeverityDot | Complete; published in `0.6.0` |
 | 9. Review and runtime | DataTable virtualization/selection/states, CodeBlock extensions, diff parser and DiffViewer, Stepper, ApprovalBar, ChatApprovalRequest, CommentThread | Complete; published in `0.7.0` |
 | 10. Later | Charts, blocks/templates, InputOTP, MetricTile, Timeline, FilterBar, UserChip, MentionInput, GridLayout | UserChip, MetricTile, Timeline, and InputOTP complete; published in `0.8.0`. Evaluate the rest when a concrete consumer surface needs them |
+| 11. Documentation polish | Per-component docs, prop annotations, story interaction coverage, navigation cleanup | Complete; published in `0.9.0` |
 
 Combined by default: Button, Toggle, Input, InputOTP, Textarea, Checkbox, Switch, Select, Combobox, MultiSelect, Tooltip, Dialog, Sheet, Popover, DropdownMenu, ContextMenu, Menubar, HoverCard, Tabs, Accordion, Pagination, Breadcrumb, Alert, Avatar, Calendar, DatePicker, TimePicker, Toast, Fields, ConfirmDialog, EmptyState, PageHeader, TimeAgo, DescriptionList, FeedItem, Timeline, SeverityDot, Stepper, ApprovalBar, CommentThread.
 
@@ -749,7 +750,7 @@ Done when `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm test`, and `pnpm packag
 - `0.6.0` complete: formatting utilities, TimeAgo, DescriptionList, FeedItem, Badge status tones and counts, SeverityDot.
 - `0.7.0` complete: DataTable virtualization, selection, and states; CodeBlock extensions; diff parsing and DiffViewer; Stepper; ApprovalBar; ChatApprovalRequest; CommentThread.
 - `0.8.0` complete: UserChip, MetricTile, Timeline, and InputOTP.
-- Documentation polish in progress: per-component docs, API consistency fixes, story interaction coverage, and story navigation cleanup.
+- `0.9.0` complete: per-component docs, prop annotations, API consistency fixes, story interaction coverage, navigation cleanup, and Storybook controls polish.
 - Later: charts, layout blocks, FilterBar, MentionInput, and GridLayout, evaluated against concrete consumer surfaces.
 
 ## 13. Risks and mitigations
