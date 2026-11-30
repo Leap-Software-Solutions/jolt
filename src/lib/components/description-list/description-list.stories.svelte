@@ -31,6 +31,9 @@
 		args: {
 			items: connectionDetails,
 		},
+		argTypes: {
+			value: { control: false, table: { disable: true } },
+		},
 	});
 </script>
 

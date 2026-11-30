@@ -33,6 +33,9 @@
 			items: accountTabs,
 			ariaLabel: 'Account sections',
 		},
+		argTypes: {
+			content: { control: false, table: { disable: true } },
+		},
 	});
 </script>
 

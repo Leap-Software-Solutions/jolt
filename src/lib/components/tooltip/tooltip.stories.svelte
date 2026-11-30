@@ -14,6 +14,9 @@
 			},
 			layout: 'centered',
 		},
+		argTypes: {
+			content: { control: false, table: { disable: true } },
+		},
 	});
 </script>
 

@@ -48,6 +48,9 @@
 			items: faqs,
 			value: 'shipping',
 		},
+		argTypes: {
+			content: { control: false, table: { disable: true } },
+		},
 	});
 
 	type TemplateArgs = AccordionProps;
