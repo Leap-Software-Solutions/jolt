@@ -1,5 +1,17 @@
 # @leap-online/jolt
 
+## 0.9.0
+
+### Minor Changes
+
+- a5b6c928e91e88526b9ad61c86b4126c48f60262: Align field wiring across the composite form controls: `Combobox` now accepts `id`, `describedBy`, and `invalid`; `MultiSelect`, `InputOTP`, and `TagsInput` accept `name` and `required`.
+- 55243d31ec636ba4cbb43f2078721289eecee0ee: Export `toggleVariants` for consumers that need to share Toggle styling, and document the `triggerProps` integration used by trigger compositions.
+
+### Patch Changes
+
+- 3469f8d6b70c7baf657c573f0096ef6911e492d7: Rename the `Avatar` wrapper slot from `avatar-presence` to `avatar-wrapper` so it no longer suggests a presence-only container.
+- 58541df8593b4b1d60ef156187ee4e1fbc832468: Give the Combobox and MultiSelect listboxes accessible names so they remain labelled when opened.
+
 ## 0.8.0
 
 ### Minor Changes
