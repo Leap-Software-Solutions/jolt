@@ -173,9 +173,9 @@
 			{line ? getLineMarker(line) : ''}
 		</span>
 		<!-- eslint-disable svelte/no-at-html-tags -- highlight.js escapes code before rendering -->
-		<span class={cls('min-w-0 pr-3 whitespace-pre', !line && 'select-none')}
-			>{#if line}{@html getLineHtml(line, fileLanguage)}{/if}</span
-		>
+		<span class={cls('min-w-0 pr-3 whitespace-pre', !line && 'select-none')}>
+			{#if line}{@html getLineHtml(line, fileLanguage)}{/if}
+		</span>
 		<!-- eslint-enable svelte/no-at-html-tags -->
 	</div>
 {/snippet}

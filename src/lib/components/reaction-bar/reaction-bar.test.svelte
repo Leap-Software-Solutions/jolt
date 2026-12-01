@@ -21,8 +21,6 @@
 			.join('|'))}
 />
 <span data-testid="changes">{changes}</span>
-<span data-testid="state"
-	>{reactions
-		.map((reaction) => `${reaction.key}:${reaction.count}:${reaction.active}`)
-		.join('|')}</span
->
+<span data-testid="state">
+	{reactions.map((reaction) => `${reaction.key}:${reaction.count}:${reaction.active}`).join('|')}
+</span>
