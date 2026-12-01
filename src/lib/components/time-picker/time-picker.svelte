@@ -151,7 +151,7 @@
 			</BitsTimeField.Input>
 		</BitsTimeField.Root>
 
-		<Popover align="end" contentClass={popoverWidthClass}>
+		<Popover align="end" ariaLabel="Choose time" contentClass={popoverWidthClass}>
 			{#snippet trigger(props)}
 				<Button
 					{...props}

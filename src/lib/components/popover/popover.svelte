@@ -10,6 +10,8 @@
 		trigger: Snippet<[PopoverTriggerProps]>;
 		/** Main content. */
 		children?: Snippet;
+		/** Accessible label for the popover surface. */
+		ariaLabel?: string;
 		/** Controls whether the surface is open. */
 		open?: boolean;
 		/** Called when the open state changes. */
@@ -38,6 +40,7 @@
 	let {
 		trigger,
 		children,
+		ariaLabel,
 		open = $bindable(false),
 		onOpenChange,
 		side = 'bottom',
@@ -59,6 +62,7 @@
 
 	<BitsPopover.Portal>
 		<BitsPopover.Content
+			aria-label={ariaLabel}
 			{side}
 			{align}
 			{sideOffset}

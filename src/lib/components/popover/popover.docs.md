@@ -3,7 +3,7 @@
 ## Usage
 
 ```svelte
-<Popover>
+<Popover ariaLabel="Account details">
 	{#snippet trigger(props)}
 		<Button {...props} variant="outline">Open filters</Button>
 	{/snippet}
@@ -15,7 +15,7 @@
 
 ## Accessibility
 
-The trigger exposes its expanded state and the popover is labelled by its content or an explicit accessible name. Keep focus inside when `trapFocus` is enabled, and return focus to the trigger on close. Do not use a popover for a blocking decision; use `Dialog`.
+The trigger exposes its expanded state. Pass `ariaLabel` to name the popover surface; use a short label that describes its content. Keep focus inside when `trapFocus` is enabled, and return focus to the trigger on close. Do not use a popover for a blocking decision; use `Dialog`.
 
 ## Related
 

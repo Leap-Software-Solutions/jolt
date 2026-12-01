@@ -81,7 +81,12 @@
 	}
 </script>
 
-<Popover bind:open {onOpenChange} contentClass={cls('w-auto p-3', contentClass)}>
+<Popover
+	ariaLabel="Choose a date"
+	bind:open
+	{onOpenChange}
+	contentClass={cls('w-auto p-3', contentClass)}
+>
 	{#snippet trigger(props)}
 		<Button
 			{...props}

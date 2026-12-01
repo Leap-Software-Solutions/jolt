@@ -4,7 +4,7 @@
 	let open = $state(false);
 </script>
 
-<Popover bind:open>
+<Popover bind:open ariaLabel="Popover body">
 	{#snippet trigger(props)}
 		<button {...props} type="button">Open popover</button>
 	{/snippet}

@@ -100,6 +100,7 @@
 </script>
 
 <Popover
+	ariaLabel="Choose a date range"
 	bind:open
 	{onOpenChange}
 	contentClass={cls('w-auto max-w-[calc(100vw-2rem)] overflow-x-auto p-3', contentClass)}

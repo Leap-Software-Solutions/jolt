@@ -18,6 +18,10 @@ test('opens the popover and closes it with Escape', async () => {
 
 	expect(target.querySelector('[data-testid="open"]')?.textContent).toBe('true');
 	expect(document.body.textContent).toContain('Popover body');
+	expect(document.body.querySelector('[role="dialog"]')).toHaveAttribute(
+		'aria-label',
+		'Popover body',
+	);
 
 	await userEvent.keyboard('{Escape}');
 	await tick();

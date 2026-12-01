@@ -17,6 +17,9 @@
 			},
 			layout: 'centered',
 		},
+		args: {
+			ariaLabel: 'Popover content',
+		},
 	});
 </script>
 

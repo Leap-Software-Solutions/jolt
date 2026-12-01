@@ -95,7 +95,11 @@
 		{#each visibleEntries as entry, entryIndex (entryIndex)}
 			{#if entry.type === 'overflow'}
 				<li data-slot="breadcrumb-overflow" class={cls('inline-flex items-center', itemClass)}>
-					<Popover bind:open={overflowOpen} contentClass="w-48 p-1">
+					<Popover
+						bind:open={overflowOpen}
+						ariaLabel="More navigation links"
+						contentClass="w-48 p-1"
+					>
 						{#snippet trigger(props)}
 							<Button
 								{...props}
