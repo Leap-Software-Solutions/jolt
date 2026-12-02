@@ -252,7 +252,7 @@
 	.hljs-string,
 	.hljs-attr,
 	.hljs-template-tag {
-		color: var(--muted-foreground);
+		color: var(--foreground);
 	}
 
 	.hljs-title,
