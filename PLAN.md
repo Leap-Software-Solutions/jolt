@@ -36,13 +36,13 @@ Current versions:
 | --- | --- | --- |
 | Runtime language | Node | >= 24 |
 | Package manager | pnpm | 12.16 |
-| UI | Svelte | 5.57 |
-| Bundler | Vite + `@sveltejs/vite-plugin-svelte` | 8.3 / 7.3 |
-| Headless primitives | bits-ui | 2.20 |
+| UI | Svelte | 5.59 |
+| Bundler | Vite + `@sveltejs/vite-plugin-svelte` | 8.4 / 7.3 |
+| Headless primitives | bits-ui | 2.22 |
 | CSS | Tailwind CSS + `@tailwindcss/vite` | 4.3 |
-| Variants | `tailwind-variants` | 4.0 |
+| Variants | `tailwind-variants` | 4.1 |
 | Class merging | `clsx`, `tailwind-merge` | 2.1 / 3.7 |
-| Icons | `@lucide/svelte` | 1.70 |
+| Icons | `@lucide/svelte` | 1.85 |
 | Font | `@fontsource-variable/manrope` | 5.3 |
 | Animations | `tw-animate-css` | 1.4 |
 | Packaging | `@sveltejs/package` | 3.0 |
@@ -53,8 +53,8 @@ Current versions:
 | Data table | `@tanstack/svelte-table` | 9.3 |
 | Type checking | `svelte-check` | 4.7 |
 | TypeScript | `typescript` | 6.0 |
-| Lint / format | ESLint 10, Prettier 3.9, `prettier-plugin-svelte`, `prettier-plugin-tailwindcss` | current |
-| Releases | `@changesets/cli` | 3.0 |
+| Lint / format | ESLint 10, Prettier 3.10, `prettier-plugin-svelte`, `prettier-plugin-tailwindcss` | current |
+| Releases | `@changesets/cli` | 3.1 |
 | Package validation | `publint`, `@arethetypeswrong/cli` | current |
 
 TypeScript is pinned to 6.x because `svelte-check` and `typescript-eslint` peer ranges stop there.
@@ -105,6 +105,8 @@ jolt/
 │       │   ├── highlight.ts
 │       │   └── index.ts
 │       └── index.ts             # root barrel
+├── scripts/
+│   └── check-docs.mjs            # documentation API and JSDoc validation
 ├── tests/
 │   └── consumer/                # packed-tarball smoke test
 ├── AGENTS.md
@@ -184,7 +186,7 @@ Peer dependencies:
 }
 ```
 
-Runtime dependencies: `@fontsource-variable/manrope`, `@internationalized/date`, `@lucide/svelte`, `@tanstack/svelte-table`, `clsx`, `highlight.js`, `marked`, `sanitize-html`, `svelte-sonner`, `tailwind-merge`, `tailwind-variants`, `tw-animate-css`, and `valibot`.
+Runtime dependencies: `@fontsource-variable/manrope`, `@internationalized/date`, `@lucide/svelte`, `@tanstack/svelte-table`, `@tanstack/svelte-virtual`, `clsx`, `highlight.js`, `marked`, `parse-diff`, `sanitize-html`, `svelte-sonner`, `tailwind-merge`, `tailwind-variants`, `tw-animate-css`, and `valibot`.
 
 `bits-ui` is a peer because version alignment matters and consumers may already use it. `tailwindcss` is a peer because Jolt is useless without Tailwind v4. Date, table, markdown, clipboard, and validation dependencies are owned by Jolt so consumer apps do not have to assemble the same stack.
 
@@ -664,6 +666,7 @@ export default mergeConfig(
 Package validation:
 
 - `svelte-package` build;
+- `check:docs` for fenced Svelte examples, component props and named snippets, public JSDoc, and story/autodocs wiring;
 - `publint` for export map and file correctness — hard CI gate;
 - `attw --pack . --profile esm-only --ignore-rules internal-resolution-error --entrypoints .` checks ESM and bundler resolution for the package root. Node cannot resolve raw `.svelte` internals without the Svelte toolchain, so that Svelte-specific internal-resolution finding is suppressed; consumer bundling and `publint` remain hard gates. The CSS entrypoint is covered by the consumer fixture rather than ATTW.
 - `pnpm pack` into a temp consumer app that imports components and `@leap-online/jolt/styles.css`, builds with Vite, and asserts that a known component utility class is present in the output CSS.
@@ -685,7 +688,7 @@ Visual regression is deferred. If needed later, use Playwright screenshots rathe
 
 CI lives in `.github/workflows/ci.yml` and runs on pull requests and pushes to `main`:
 
-- **Verify:** install with the frozen lockfile, build, run `svelte-check`, lint, and check for changesets on pull requests.
+- **Verify:** install with the frozen lockfile, run docs API validation (including the package build), run `svelte-check`, lint, and check for changesets on pull requests.
 - **Test and package:** install Playwright Chromium, run all Vitest projects once, build the package with `publint`, validate ESM and bundler types with ATTW, build Storybook, and run the packed-tarball consumer fixture on `main`.
 
 The release workflow lives in `.github/workflows/release.yml` and runs on `v*` tags:
@@ -780,7 +783,7 @@ Done when `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm test`, and `pnpm packag
 - JSDoc on every public prop, event, and item field.
 - Exported from the family barrel with `Props` and variant types.
 - No `any`, no nested ternaries, no hardcoded colours.
-- `pnpm check`, `pnpm lint`, and `pnpm test` pass.
+- `pnpm check:docs`, `pnpm check`, `pnpm lint`, and `pnpm test` pass.
 - If it adds a new public type shape, documented in the Storybook guidelines page.
 
 ## 15. Deferred and out of scope
