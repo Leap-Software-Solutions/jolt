@@ -1,5 +1,41 @@
 # @leap-online/jolt
 
+## 0.10.0
+
+### Minor Changes
+
+- 1c6a797f555e0ac25e58523f61b77890abacca14: Require labels on Checkbox and Switch so every control has an accessible name.
+  Also connect Switch descriptions with `aria-describedby`.
+- c0781ead2fc287b4d5518938386aec49d19ddf4c: Apply DatePicker and DateRangePicker `class` to the visible trigger, consistent
+  with other controls. Use the new `calendarClass` prop to style their calendars.
+- 47477bfd16006202e682df2eb5ab44a703c57d75: Rename MultiSelect's `values` and `onValuesChange` props to `value` and
+  `onValueChange`, matching the other single- and multi-value controls. Update
+  bindings and callbacks when upgrading.
+- def7eb095bcb997f16d203e7c472cf133e335d1c: Add an `ariaLabel` prop to `Popover` so the popover surface can expose an accessible name.
+- 982050c7bdebfd4d6691857d87c7f4111321a2e3: Export `DataTableSelectionMode` and `TextFieldType` from the package root so
+  consumers can type the corresponding props without duplicating their unions.
+- 47477bfd16006202e682df2eb5ab44a703c57d75: Rename Table's `getRowKey` prop to `getRowId`, matching DataTable.
+- 5ed947abef806e30ae3b0b4b127ba8c555394058: Add a `class` prop to Tooltip. Like Popover, it styles the floating content
+  and can be combined with `contentClass`.
+
+### Patch Changes
+
+- 123b606519d72dc7310daf3144029afac14e7ee2: Prevent disabled link-buttons from activating and match their disabled styling
+  to native disabled buttons.
+- 5716e0b5c78e5f8fdcb885ab9c345579c32cb85a: Document the deliberate native-attribute contracts of the low-level Button,
+  Input, Textarea, and Label primitives, while keeping composite APIs curated.
+- 08e8b27ee8d841f5b05cfb87c5087cc5bc56e2d4: Correct component examples and guidance to match the shipped props, snippets,
+  data shapes, default variants, dependencies, and Superforms store bindings.
+- 8be628162516d62cc321ebb4fa490655570e3a93: Complete JSDoc coverage for component props and shared item models so the
+  package declarations and Storybook controls describe the public API accurately.
+- bd728e269f954d59e0df41d80c7517744c734d00: Use the semantic foreground token for highlighted strings and attributes so
+  highlighted lines and tinted diff rows retain WCAG AA text contrast.
+- 591940d255259b0a87b2ac287b077f26d4921930: Use a valid semantic colour token for highlighted strings and attributes in
+  light and dark themes.
+- f6e56faf5c87127f8814ba8a8d23041f09fef541: Fire `onOpenChange(false)` when DatePicker, DateRangePicker, and CommandPalette
+  close themselves after selection, matching their other close interactions.
+- 3058fbaa2db521d7307b2e9908062ae5b7d026fa: Propagate Toggle's pressed state back to `bind:pressed` consumers.
+
 ## 0.9.0
 
 ### Minor Changes
