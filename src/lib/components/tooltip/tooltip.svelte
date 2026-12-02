@@ -23,6 +23,8 @@
 		delay?: number;
 		/** Whether the tooltip closes when the pointer leaves the trigger. */
 		disableHoverableContent?: boolean;
+		/** Additional classes for the tooltip content, which has no separate root element. */
+		class?: string;
 		/** Additional classes for the content region. */
 		contentClass?: string;
 	};
@@ -40,6 +42,7 @@
 		sideOffset = 6,
 		delay = 300,
 		disableHoverableContent = false,
+		class: className,
 		contentClass,
 	}: Props = $props();
 </script>
@@ -60,6 +63,7 @@
 				class={cls(
 					'z-50 w-fit max-w-xs rounded-md bg-primary px-3 py-1.5 text-xs text-balance text-primary-foreground shadow-md',
 					'origin-(--bits-tooltip-content-transform-origin) animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
+					className,
 					contentClass,
 				)}
 			>

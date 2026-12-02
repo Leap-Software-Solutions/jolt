@@ -16,6 +16,9 @@ test('opens the tooltip on hover', async () => {
 	await vi.waitFor(() => {
 		expect(document.body.textContent).toContain('Copy message');
 	});
+	expect(
+		document.querySelector('[data-slot="tooltip-content"]')?.classList.contains('custom-tooltip'),
+	).toBe(true);
 
 	unmount(app);
 	target.remove();

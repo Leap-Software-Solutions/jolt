@@ -12,7 +12,7 @@
 </Tooltip>
 ```
 
-The `trigger` snippet receives the attributes that make the trigger accessible. Use `content` for rich content only when plain text is not enough. `side`, `align`, `sideOffset`, and `delay` tune placement and timing.
+The `trigger` snippet receives the attributes that make the trigger accessible. Use `content` for rich content only when plain text is not enough. `side`, `align`, `sideOffset`, and `delay` tune placement and timing. `class` and `contentClass` both style the tooltip content because there is no separate root element.
 
 ## Accessibility
 
