@@ -13,12 +13,12 @@
 
 	let { name, required }: { name?: string; required?: boolean } = $props();
 
-	let values = $state<Engineer[]>([]);
+	let value = $state<Engineer[]>([]);
 </script>
 
 <MultiSelect
 	items={engineers}
-	bind:values
+	bind:value
 	getKey={(engineer) => engineer.id}
 	getLabel={(engineer) => engineer.name}
 	ariaLabel="Assign engineers"
@@ -26,4 +26,4 @@
 	{required}
 />
 
-<p data-testid="selected">{values.map((engineer) => engineer.name).join(', ')}</p>
+<p data-testid="selected">{value.map((engineer) => engineer.name).join(', ')}</p>

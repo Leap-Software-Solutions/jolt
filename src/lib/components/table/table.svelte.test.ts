@@ -25,6 +25,7 @@ test('renders rows and a screen-reader caption', async () => {
 			data: [{ name: 'Ada Lovelace', role: 'Engineering' }],
 			columns,
 			caption: 'Engineers',
+			getRowId: (row) => row.name,
 		},
 	});
 	await tick();

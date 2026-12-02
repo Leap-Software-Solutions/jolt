@@ -36,7 +36,6 @@ const CODE_ONLY_PROPS = [
 	'getKey',
 	'getLabel',
 	'getRowId',
-	'getRowKey',
 	'getScrollElement',
 	'normalize',
 	'validate',
@@ -78,7 +77,6 @@ const CODE_ONLY_PROPS = [
 	'onSubmit',
 	'onValueChange',
 	'onValueCommit',
-	'onValuesChange',
 	'triggerProps',
 ];
 

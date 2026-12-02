@@ -8,7 +8,7 @@
 		caption,
 		empty,
 		cell,
-		getRowKey = (_row, index) => index,
+		getRowId = (_row, index) => index,
 		class: className,
 		tableClass,
 	}: Props<T> = $props();
@@ -43,7 +43,7 @@
 			</tr>
 		</thead>
 		<tbody data-slot="table-body" class="[&_tr:last-child]:border-0">
-			{#each data as row, index (getRowKey(row, index))}
+			{#each data as row, index (getRowId(row, index))}
 				<tr class="border-b transition-colors hover:bg-muted/50" data-slot="table-row">
 					{#each columns as column (column.id)}
 						<td data-slot="table-cell" class={cls('p-3 align-middle', column.class)}>

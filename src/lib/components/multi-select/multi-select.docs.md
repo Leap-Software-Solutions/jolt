@@ -5,14 +5,14 @@
 ```svelte
 <MultiSelect
 	items={engineers}
-	bind:values
+	bind:value
 	getKey={(engineer) => engineer.id}
 	getLabel={(engineer) => engineer.name}
 	ariaLabel="Assign engineers"
 />
 ```
 
-Selection is controlled through `values`; `onValuesChange` receives the selected items. Use `onSearch` for remote filtering, or let the component filter locally by `getLabel`. `loading` and `empty` cover the result states.
+Selection is controlled through `value`; `onValueChange` receives the selected items. Use `onSearch` for remote filtering, or let the component filter locally by `getLabel`. `loading` and `empty` cover the result states.
 
 ## Accessibility
 

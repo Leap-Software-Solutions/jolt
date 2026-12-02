@@ -4,13 +4,13 @@ export type Props<T> = {
 	/** Items rendered by the component. */
 	items: T[];
 	/** Currently selected values. */
-	values?: T[];
+	value?: T[];
 	/** Maps an item to its stable key. */
 	getKey: (item: T) => string;
 	/** Maps an item to its visible label. */
 	getLabel: (item: T) => string;
 	/** Called after the selected values change. */
-	onValuesChange?: (values: T[]) => void;
+	onValueChange?: (value: T[]) => void;
 	/**
 	 * Called with the current input value after `debounceMs`. When omitted, the
 	 * component filters `items` locally by `getLabel`.

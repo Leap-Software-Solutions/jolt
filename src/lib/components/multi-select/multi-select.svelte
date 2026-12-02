@@ -13,10 +13,10 @@
 
 	let {
 		items,
-		values = $bindable([]),
+		value = $bindable([]),
 		getKey,
 		getLabel,
-		onValuesChange,
+		onValueChange,
 		onSearch,
 		debounceMs = 200,
 		loading = false,
@@ -46,7 +46,7 @@
 	let debounceTimer: ReturnType<typeof setTimeout> | undefined;
 
 	const selectedItems = $derived.by(() =>
-		values
+		value
 			.map((value) => items.find((item) => getKey(item) === getKey(value)))
 			.filter((item): item is T => item !== undefined),
 	);
@@ -66,13 +66,13 @@
 		return items.filter((item) => getLabel(item).toLowerCase().includes(query));
 	});
 
-	function handleValuesChange(next: string[]): void {
+	function handleValueChange(next: string[]): void {
 		const nextValues = next
 			.map((key) => items.find((item) => getKey(item) === key))
 			.filter((item): item is T => item !== undefined);
 
-		values = nextValues;
-		onValuesChange?.(nextValues);
+		value = nextValues;
+		onValueChange?.(nextValues);
 		searchQuery = '';
 		if (inputElement) inputElement.value = '';
 		if (onSearch) {
@@ -82,9 +82,9 @@
 	}
 
 	function removeValue(key: string): void {
-		const nextValues = values.filter((item) => getKey(item) !== key);
-		values = nextValues;
-		onValuesChange?.(nextValues);
+		const nextValues = value.filter((item) => getKey(item) !== key);
+		value = nextValues;
+		onValueChange?.(nextValues);
 		if (inputElement) inputElement.value = '';
 		searchQuery = '';
 	}
@@ -109,7 +109,7 @@
 	}
 
 	$effect(() => {
-		if (!open || !inputElement || values.length === 0) return;
+		if (!open || !inputElement || value.length === 0) return;
 		inputElement.value = '';
 		searchQuery = '';
 	});
@@ -137,7 +137,7 @@
 	{required}
 	items={bitItems}
 	bind:value={bitValues}
-	onValueChange={handleValuesChange}
+	onValueChange={handleValueChange}
 >
 	<div
 		data-slot="multi-select"

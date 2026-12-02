@@ -102,7 +102,7 @@ The current components follow this split:
 
 - `Select` items are `{ value, label, disabled? }`. Pass `getKey` when values are objects.
 - `Combobox` takes your own data array plus `getKey` and `getLabel`. Set `creatable` and provide `createItem` to turn typed text into a value; the create row is hidden when the query exactly matches an existing label.
-- `MultiSelect` uses the same item array plus a bindable `values` array and renders selected items as removable chips.
+- `MultiSelect` uses the same item array plus a bindable `value` array and renders selected items as removable chips.
 - `ContextMenu` uses the same entry union as `DropdownMenu` and opens on the trigger's context-menu event.
 - `NavigationMenu` items either provide a `content` snippet for a panel or an `href` for a direct link; `value` controls the open panel.
 - `Menubar` takes typed menu entries in a horizontal bar; its menus support separators, groups, submenus, checkboxes, radio groups, shortcuts, and disabled items.

@@ -26,8 +26,8 @@ export type Props<T extends object> = {
 	empty?: Snippet;
 	/** Renders a custom cell for a row and column. */
 	cell?: Snippet<[T, TableColumn<T>]>;
-	/** Maps a row to its stable key. */
-	getRowKey?: (row: T, index: number) => string | number;
+	/** Maps a row to its stable ID. */
+	getRowId?: (row: T, index: number) => string | number;
 	/** Additional classes for cells in this column. */
 	class?: string;
 	/** Additional classes for the table element. */

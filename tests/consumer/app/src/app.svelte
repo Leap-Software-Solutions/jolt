@@ -346,7 +346,7 @@
 				<SelectField label="Status" items={statuses} bind:value={status} />
 				<MultiSelect
 					items={engineers}
-					bind:values={selectedEngineers}
+					bind:value={selectedEngineers}
 					getKey={(item) => item.id}
 					getLabel={(item) => item.name}
 					ariaLabel="Engineers"

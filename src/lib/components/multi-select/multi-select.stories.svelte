@@ -35,16 +35,16 @@
 </script>
 
 <script lang="ts">
-	let values = $state<Engineer[]>([engineers[0]]);
+	let value = $state<Engineer[]>([engineers[0]]);
 
-	type TemplateArgs = Omit<MultiSelectProps<Engineer>, 'items' | 'values' | 'getKey' | 'getLabel'>;
+	type TemplateArgs = Omit<MultiSelectProps<Engineer>, 'items' | 'value' | 'getKey' | 'getLabel'>;
 </script>
 
 {#snippet template(args: TemplateArgs)}
 	<div class="grid w-80 gap-2">
 		<MultiSelect
 			items={engineers}
-			bind:values
+			bind:value
 			getKey={(engineer) => engineer.id}
 			getLabel={(engineer) => engineer.name}
 			ariaLabel="Assign engineers"
@@ -52,7 +52,7 @@
 			{...args}
 		/>
 		<p class="text-xs text-muted-foreground">
-			Selected: {values.length ? values.map((engineer) => engineer.name).join(', ') : 'none'}
+			Selected: {value.length ? value.map((engineer) => engineer.name).join(', ') : 'none'}
 		</p>
 	</div>
 {/snippet}
@@ -66,7 +66,7 @@
 <Story name="Loading" args={{ loading: true }} {template} />
 
 {#snippet emptyTemplate(
-	args: Omit<MultiSelectProps<Engineer>, 'items' | 'values' | 'getKey' | 'getLabel' | 'empty'>,
+	args: Omit<MultiSelectProps<Engineer>, 'items' | 'value' | 'getKey' | 'getLabel' | 'empty'>,
 )}
 	<div class="w-80">
 		<MultiSelect
