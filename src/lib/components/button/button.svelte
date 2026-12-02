@@ -4,7 +4,7 @@
 	import type { WithElementRef } from '../../types/index.js';
 
 	export const buttonVariants = tv({
-		base: 'inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+		base: 'inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
 		variants: {
 			variant: {
 				default: 'bg-primary text-primary-foreground hover:bg-primary/90',
@@ -57,6 +57,12 @@
 	}: Props = $props();
 
 	const classes = $derived(cls(buttonVariants({ variant, size }), className));
+
+	function preventDisabledClick(event: MouseEvent): void {
+		if (!disabled) return;
+		event.preventDefault();
+		event.stopImmediatePropagation();
+	}
 </script>
 
 {#if href}
@@ -68,6 +74,7 @@
 		aria-disabled={disabled}
 		role={disabled ? 'link' : undefined}
 		tabindex={disabled ? -1 : undefined}
+		onclickcapture={preventDisabledClick}
 		{...restProps}
 	>
 		{@render children?.()}

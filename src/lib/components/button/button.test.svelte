@@ -1,7 +1,9 @@
 <script lang="ts">
 	import Button from './button.svelte';
 
-	let { onclick }: { onclick?: () => void } = $props();
+	let { disabled = false, href }: { disabled?: boolean; href?: string } = $props();
+	let clickCount = $state(0);
 </script>
 
-<Button {onclick}>Click me</Button>
+<Button {disabled} {href} onclick={() => clickCount++}>Click me</Button>
+<span data-testid="click-count">{clickCount}</span>
