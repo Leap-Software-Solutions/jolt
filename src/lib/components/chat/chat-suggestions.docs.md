@@ -6,7 +6,7 @@
 <ChatSuggestions {suggestions} title="Try asking" onSelect={sendPrompt} />
 ```
 
-Suggestions are typed entries with labels and optional values. Selecting one calls `onSelect` with the suggestion. The component does not send automatically; the consumer decides whether to populate the composer or submit immediately.
+Suggestions are an array of prompt strings. Selecting one calls `onSelect` with the suggestion. The component does not send automatically; the consumer decides whether to populate the composer or submit immediately.
 
 ## Accessibility
 

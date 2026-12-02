@@ -8,7 +8,7 @@
 </Collapsible>
 ```
 
-Use the `trigger` snippet for a custom trigger and the `content` snippet for custom body markup. `open` is bindable and `onOpenChange` fires after the state changes. Set `disabled` to keep the trigger visible but inert.
+Use the `trigger` snippet for a custom trigger and the default `children` snippet for custom body markup. `open` is bindable and `onOpenChange` fires after the state changes. Set `disabled` to keep the trigger visible but inert.
 
 ## Accessibility
 

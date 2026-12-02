@@ -13,7 +13,7 @@
 />
 ```
 
-Use `trigger` for an opening button. The dialog closes after confirmation; `onConfirm` runs when the reader commits. `cancelLabel` and `variant` adapt the wording and tone, but the destructive default is deliberate.
+Use `trigger` for an opening button. The dialog closes after confirmation; `onConfirm` runs when the reader commits. `cancelLabel` adapts the cancel wording. The default variant suits ordinary confirmations; set `variant="destructive"` for irreversible decisions.
 
 ## Accessibility
 

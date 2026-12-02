@@ -6,7 +6,7 @@
 <AvatarGroup items={reviewers} max={4} />
 ```
 
-Items use the same fields as `Avatar`, including image, initials, and presence. The overflow indicator summarises the remaining count. Set `size` to match the row and `ariaLabel` to name the group.
+Items accept `src`, `alt`, `initials`, `status`, and `statusLabel` for image, fallback, and presence rendering. The overflow indicator summarises the remaining count. Set `size` to match the row and `ariaLabel` to name the group.
 
 ## Accessibility
 

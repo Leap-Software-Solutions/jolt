@@ -2,7 +2,7 @@
 	export type Props = {
 		/** Current value. */
 		value?: string;
-		/** Whether the field starts in edit mode. */
+		/** Whether the editor is active. */
 		editing?: boolean;
 		/** Placeholder shown before a value is entered. */
 		placeholder: string;

@@ -6,7 +6,7 @@
 <ChatSources {sources} title="Sources" />
 ```
 
-Sources carry a title, optional URL, and optional snippet. The component renders a labelled list with safe links. Keep source titles recognizable and avoid presenting a citation without a destination when the reader needs to verify it.
+Each source has a `label`, an optional `href`, and an optional `description` used as its native tooltip. The component renders a labelled list with safe links. Keep source titles recognizable and avoid presenting a citation without a destination when the reader needs to verify it.
 
 ## Accessibility
 

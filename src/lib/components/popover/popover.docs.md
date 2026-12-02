@@ -11,7 +11,7 @@
 </Popover>
 ```
 
-`open` is bindable and `onOpenChange` fires when it changes. `side`, `align`, offsets, and `trapFocus` control placement and focus. Use `contentClass` for the panel surface; the content itself is the default snippet.
+`open` is bindable and `onOpenChange` fires when it changes. `side`, `align`, offsets, and `trapFocus` control placement and focus. The content is the default snippet. `class` and `contentClass` both style the popover content because there is no separate root element.
 
 ## Accessibility
 

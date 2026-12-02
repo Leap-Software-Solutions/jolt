@@ -3,7 +3,7 @@
 ## Usage
 
 ```svelte
-<Calendar bind:value ariaLabel="Start date" />
+<Calendar bind:value calendarLabel="Start date" />
 ```
 
 The `type` prop switches the bound value shape: a single `DateValue`, an array for `multiple`, or a `{ start, end }` range. Set `minValue`, `maxValue`, and `minDays`/`maxDays` to constrain selection, and `numberOfMonths` for wider panels. The inline month/year picker is included.

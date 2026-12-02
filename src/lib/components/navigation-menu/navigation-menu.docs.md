@@ -6,7 +6,7 @@
 <NavigationMenu {items} bind:value />
 ```
 
-Items either provide `href` for a direct link or a `content` snippet for a panel. `value` controls the open panel, and `trigger`/`item` snippets customise rendering. The shared viewport keeps panels aligned to the navigation.
+Items either provide `href` for a direct link or a `content` snippet for a panel. `value` controls the open panel. Use `trigger` to customise panel triggers, and `itemClass` or `linkClass` to style items and direct links. The shared viewport keeps panels aligned to the navigation.
 
 ## Accessibility
 

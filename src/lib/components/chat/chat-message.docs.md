@@ -1,19 +1,18 @@
-`ChatMessage` renders one role-aware message row with an avatar, name, timestamp, Markdown content, status, and optional actions. Use it when composing a custom chat surface.
+`ChatMessage` renders one role-aware message row with an avatar, name, timestamp, status, body content, and optional actions. Use it when composing a custom chat surface.
 
 ## Usage
 
 ```svelte
-<ChatMessage
-	role="assistant"
-	name="Jolt"
-	initials="J"
-	timestamp={message.createdAt}
-	content={message.content}
-	actions={messageActions}
-/>
+<ChatMessage role="assistant" name="Jolt" initials="J" timestamp={message.createdAt}>
+	<ChatMarkdown content={message.content} />
+
+	{#snippet actions()}
+		<ChatActions content={message.content} />
+	{/snippet}
+</ChatMessage>
 ```
 
-User messages inherit the bubble colour, including inline code and fenced blocks. Assistant messages render through the chat Markdown wrapper. `status="streaming"` adds the streaming indicator, and the `actions` snippet receives the message data for custom controls.
+Put body content in the default snippet; use `ChatMarkdown` when that content is Markdown. User messages inherit the bubble colour, including inline code and fenced blocks. `status="streaming"` adds the streaming indicator. The `actions` snippet takes no arguments, so close over the current message when rendering custom controls.
 
 ## Accessibility
 

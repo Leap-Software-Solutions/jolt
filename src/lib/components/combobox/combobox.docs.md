@@ -12,7 +12,7 @@
 />
 ```
 
-Pass `onSearch` to own filtering; otherwise the component filters locally by `getLabel`. Set `creatable` and `createItem` to turn the current query into a new value. `loading`, `empty`, `item`, and `selected` snippets cover the surrounding states.
+Pass `onSearch` to own filtering; otherwise the component filters locally by `getLabel`. Set `creatable` and `createItem` to turn the current query into a new value. `loading`, `empty`, and `item` cover the result states and item rendering.
 
 ## Accessibility
 

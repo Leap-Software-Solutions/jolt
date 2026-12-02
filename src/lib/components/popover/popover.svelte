@@ -26,7 +26,7 @@
 		alignOffset?: number;
 		/** Whether focus is trapped inside the popover. */
 		trapFocus?: boolean;
-		/** Additional classes for the outer element. */
+		/** Additional classes for the popover content, which has no separate root element. */
 		class?: string;
 		/** Additional classes for the content region. */
 		contentClass?: string;

@@ -6,7 +6,7 @@
 <ChatToolCall name="Search" status="running" summary="Searching the knowledge base" />
 ```
 
-Statuses cover success, running, failure, awaiting approval, and denied. In the awaiting-approval state, the component renders a split Allow control and a separate Deny action. `allowOptions` adds always-allow or custom scopes; `approvalMenu` adds menu entries. The `children` snippet holds the tool detail.
+Statuses are `pending`, `awaiting-approval`, `running`, `success`, `denied`, and `error`. In the awaiting-approval state, the component renders a split Allow control with a built-in always-allow option and a separate Deny action. `allowOptions` adds custom allow choices; `approvalMenu` adds other menu entries. The `children` snippet holds the tool detail.
 
 ## Accessibility
 

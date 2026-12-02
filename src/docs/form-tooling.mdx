@@ -55,10 +55,10 @@ Superforms errors are `string | string[] | undefined` per field. Collapse them b
 	import { superForm } from 'sveltekit-superforms';
 
 	const { form, errors } = superForm(data.form);
-	const fieldErrors = $derived(toFieldErrors(errors));
+	const fieldErrors = $derived(toFieldErrors($errors));
 </script>
 
-<TextField label="Email" bind:value={form.email} error={fieldErrors.email} />
+<TextField label="Email" bind:value={$form.email} error={fieldErrors.email} />
 ```
 
 Keep server-side validation in the SvelteKit action. Jolt only renders the resulting errors.

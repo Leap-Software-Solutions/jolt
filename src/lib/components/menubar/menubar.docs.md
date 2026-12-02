@@ -6,7 +6,7 @@
 <Menubar {menus} bind:value />
 ```
 
-Menus contain the shared menu entry union: actions, separators, groups, submenus, checkboxes, and radio groups. `value` controls the open menu, and `side`, `align`, and `sideOffset` tune the popup placement. Use `trigger`, `item`, and `subContentClass` for customisation.
+Menus contain the shared menu entry union: actions, separators, groups, submenus, checkboxes, and radio groups. `value` controls the open menu, and `side`, `align`, and `sideOffset` tune the popup placement. Use `triggerClass`, `contentClass`, `itemClass`, and `subContentClass` for customisation.
 
 ## Accessibility
 
