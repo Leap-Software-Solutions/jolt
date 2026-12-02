@@ -44,7 +44,9 @@
 			| {
 					/** Visible text label. */
 					label: string;
+					/** Counts use the numeric badge variant instead. */
 					count?: never;
+					/** Count overflow only applies to numeric badges. */
 					maxCount?: never;
 			  }
 			| {
@@ -52,6 +54,7 @@
 					count: number;
 					/** Maximum count before the value becomes `maxCount+`. */
 					maxCount?: number;
+					/** Text labels use the label badge variant instead. */
 					label?: never;
 			  }
 		);

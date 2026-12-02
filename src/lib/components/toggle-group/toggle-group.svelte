@@ -2,10 +2,15 @@
 	import type { Component } from 'svelte';
 
 	export type ToggleGroupItem = {
+		/** Value identifying the toggle. */
 		value: string;
+		/** Visible toggle label. */
 		label?: string;
+		/** Accessible label for icon-only toggles. */
 		ariaLabel?: string;
+		/** Icon rendered in the toggle. */
 		icon?: Component<{ class?: string }>;
+		/** Disables this toggle. */
 		disabled?: boolean;
 	};
 

@@ -2,10 +2,15 @@
 	import type { Component, Snippet } from 'svelte';
 
 	export type AccordionItem = {
+		/** Stable value identifying the section. */
 		value: string;
+		/** Visible trigger title. */
 		title: string;
+		/** Default body content. */
 		content?: string;
+		/** Icon rendered before the title. */
 		icon?: Component<{ class?: string }>;
+		/** Disables this section. */
 		disabled?: boolean;
 	};
 

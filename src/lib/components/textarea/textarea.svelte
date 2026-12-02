@@ -3,6 +3,7 @@
 	import type { WithElementRef } from '../../types/index.js';
 
 	export type Props = WithElementRef<Omit<HTMLTextareaAttributes, 'value'>> & {
+		/** Current textarea value. */
 		value?: string;
 	};
 </script>

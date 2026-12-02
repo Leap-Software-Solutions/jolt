@@ -30,29 +30,50 @@
 	export type DataTableSelectionMode = 'none' | 'single' | 'multiple';
 
 	export type DataTableColumn<T extends object> = {
+		/** Stable column identifier used by the sorting model. */
 		id: string;
+		/** Visible column heading. */
 		header: string;
+		/** Reads the cell value from a row. */
 		accessor: (row: T) => unknown;
+		/** Enables the column's sort control. */
 		sortable?: boolean;
+		/** Formats a cell value when no custom cell snippet is supplied. */
 		format?: (value: unknown, row: T) => string;
+		/** Additional classes for cells in this column. */
 		class?: string;
+		/** Additional classes for the column header. */
 		headerClass?: string;
 	};
 
 	export type Props<T extends object> = {
+		/** Data rows rendered by the table. */
 		data: T[];
+		/** Column definitions. */
 		columns: DataTableColumn<T>[];
+		/** Accessible description of the table. */
 		caption?: string;
+		/** Rendered when there are no rows. */
 		empty?: Snippet;
+		/** Renders a custom cell for a row and column. */
 		cell?: Snippet<[T, DataTableColumn<T>]>;
+		/** Row selection behaviour. Defaults to no selection. */
 		selectionMode?: DataTableSelectionMode;
+		/** Currently selected row IDs. */
 		selectedIds?: string[];
+		/** Shows skeleton rows while data is in flight. */
 		loading?: boolean;
+		/** Number of skeleton rows shown while loading. Defaults to five. */
 		loadingRows?: number;
+		/** Maps a row to a stable ID for selection and virtualization. Defaults to its original index. */
 		getRowId?: (row: T) => string;
+		/** Called with the updated selected row IDs. */
 		onSelectionChange?: (ids: string[]) => void;
+		/** Enables virtualization with a fixed scroll viewport. */
 		virtualize?: DataTableVirtualization;
+		/** Additional classes for the scroll container. */
 		class?: string;
+		/** Additional classes for the table element. */
 		tableClass?: string;
 	};
 

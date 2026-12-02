@@ -3,11 +3,17 @@
 	import type { ApprovalBarProps } from '../approval-bar/index.js';
 
 	export type Props = Omit<ApprovalBarProps, 'class'> & {
+		/** Display name for the requesting assistant. */
 		name?: string;
+		/** Image source for the assistant avatar. */
 		avatarSrc?: string;
+		/** Fallback initials for the assistant avatar. */
 		initials?: string;
+		/** Point in time shown beside the request. */
 		timestamp?: DateInput;
+		/** Accessible label for the approval request message. */
 		ariaLabel?: string;
+		/** Additional classes for the outer element. */
 		class?: string;
 	};
 </script>

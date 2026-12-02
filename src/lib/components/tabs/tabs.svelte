@@ -2,9 +2,13 @@
 	import type { Component, Snippet } from 'svelte';
 
 	export type TabsItem = {
+		/** Stable value identifying the tab and its panel. */
 		value: string;
+		/** Visible tab label. */
 		label: string;
+		/** Icon rendered before the label. */
 		icon?: Component<{ class?: string }>;
+		/** Disables this tab. */
 		disabled?: boolean;
 	};
 

@@ -2,8 +2,11 @@
 	import type { Snippet } from 'svelte';
 
 	export type FieldControlProps = {
+		/** ID connecting the field label to the control. */
 		id: string;
+		/** IDs of hint and error elements connected with aria-describedby. */
 		describedBy?: string;
+		/** Whether the control should expose an invalid state. */
 		invalid: boolean;
 	};
 

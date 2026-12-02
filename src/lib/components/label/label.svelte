@@ -3,6 +3,7 @@
 	import type { HTMLLabelAttributes } from 'svelte/elements';
 
 	export type Props = HTMLLabelAttributes & {
+		/** Label content. */
 		children?: Snippet;
 	};
 </script>

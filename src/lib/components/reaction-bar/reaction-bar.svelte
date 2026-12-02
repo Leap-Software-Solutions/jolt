@@ -1,9 +1,14 @@
 <script lang="ts" module>
 	export type Reaction = {
+		/** Stable reaction identifier. */
 		key: string;
+		/** Visible reaction emoji. */
 		emoji: string;
+		/** Accessible reaction name. */
 		label: string;
+		/** Current reaction count. */
 		count: number;
+		/** Whether the current user has activated this reaction. */
 		active?: boolean;
 	};
 

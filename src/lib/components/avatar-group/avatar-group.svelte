@@ -2,17 +2,22 @@
 	import type { AvatarSize, AvatarStatus } from '../avatar/index.js';
 
 	export type AvatarGroupItem = {
+		/** Image source. */
 		src?: string;
+		/** Alternative text for the person. */
 		alt: string;
+		/** Fallback initials when no image is available. */
 		initials?: string;
+		/** Current presence status. */
 		status?: AvatarStatus;
+		/** Accessible label for the presence status. */
 		statusLabel?: string;
 	};
 
 	export type Props = {
 		/** Items rendered by the component. */
 		items: AvatarGroupItem[];
-		/** Maximum accepted value. */
+		/** Maximum number of avatars shown before the overflow indicator. */
 		max?: number;
 		/** Visual size. */
 		size?: AvatarSize;

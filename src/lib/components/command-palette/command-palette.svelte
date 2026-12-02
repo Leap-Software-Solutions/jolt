@@ -5,17 +5,26 @@
 	export type CommandPaletteTriggerProps = Record<string, unknown>;
 
 	export type CommandPaletteItem = {
+		/** Stable value used for filtering and selection. */
 		value: string;
+		/** Visible command label. */
 		label: string;
+		/** Icon rendered before the label. */
 		icon?: CommandPaletteIcon;
+		/** Shortcut hint displayed after the label. */
 		shortcut?: string;
+		/** Additional terms used when filtering. */
 		keywords?: string[];
+		/** Disables this command. */
 		disabled?: boolean;
+		/** Called when this command is selected. */
 		onSelect?: () => void;
 	};
 
 	export type CommandPaletteGroup = {
+		/** Optional visible group heading. */
 		heading?: string;
+		/** Commands included in the group. */
 		items: CommandPaletteItem[];
 	};
 

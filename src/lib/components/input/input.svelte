@@ -3,6 +3,7 @@
 	import type { WithElementRef } from '../../types/index.js';
 
 	export type Props = WithElementRef<Omit<HTMLInputAttributes, 'value'>> & {
+		/** Current input value. */
 		value?: string | number;
 	};
 </script>

@@ -2,10 +2,15 @@
 	import type { Component, Snippet } from 'svelte';
 
 	export type RadioGroupItem = {
+		/** Value submitted when this option is selected. */
 		value: string;
+		/** Visible option label. */
 		label: string;
+		/** Supporting option description. */
 		description?: string;
+		/** Icon rendered before the label. */
 		icon?: Component<{ class?: string }>;
+		/** Disables this option. */
 		disabled?: boolean;
 	};
 

@@ -2,9 +2,13 @@
 	import type { Component } from 'svelte';
 
 	export type BreadcrumbItem = {
+		/** Visible link or current-page label. */
 		label: string;
+		/** Destination URL for non-current items. */
 		href?: string;
+		/** Icon rendered before the label. */
 		icon?: Component<{ class?: string }>;
+		/** Whether this item represents the current page. Defaults to the last item. */
 		current?: boolean;
 	};
 
