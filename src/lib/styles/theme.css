@@ -252,7 +252,7 @@
 	.hljs-string,
 	.hljs-attr,
 	.hljs-template-tag {
-		color: var(--leap-gray-600);
+		color: var(--muted-foreground);
 	}
 
 	.hljs-title,
