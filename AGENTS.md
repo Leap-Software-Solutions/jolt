@@ -6,6 +6,7 @@ Keep the public component API and Storybook controls demand-driven.
 
 - Do not expose a prop, option, or Storybook control just because the underlying primitive, native element, or library supports it.
 - Do not mirror native HTML attributes such as `inputmode`, `autocomplete`, `spellcheck`, `name`, or arbitrary attribute passthrough unless a concrete product requirement needs it.
+- Low-level native wrappers are deliberate exceptions when native parity is their component contract. `Button`, `Input`, `Textarea`, and `Label` currently extend native attributes; do not use them as precedent for passthrough on composite components or add new native wrappers without a concrete requirement.
 - Do not add speculative knobs for formatting, validation, browser hints, or implementation details. Prefer fixed, sensible internal behaviour.
 - Add a public option only when an existing prop, snippet, or composition cannot express the use case. When in doubt, leave it out and ask.
 - Public additions need tests, documentation, and a changeset entry.

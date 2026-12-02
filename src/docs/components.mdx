@@ -474,7 +474,11 @@ Chat status indicators keep their visible label, and the user bubble inherits it
 
 Every component accepts `class` for the outer element and named class props such as `contentClass`, `itemClass`, or `triggerClass` for internal parts. Prefer semantic tokens over hardcoded colours.
 
-The prop surface is curated rather than inherited from the underlying HTML element. Presentational components such as Card, Alert, Avatar, and Skeleton expose only the props they actually use; use the class props for styling and keep arbitrary HTML attributes out of the component API.
+Most prop surfaces are curated rather than inherited from the underlying HTML element. Presentational components such as Card, Alert, Avatar, and Skeleton expose only the props they actually use; use the class props for styling and keep arbitrary HTML attributes out of these APIs.
+
+Low-level native wrappers are deliberate exceptions. `Button`, `Input`, `Textarea`, and `Label` forward native attributes because native behaviour is part of their contract. Do not generalise that passthrough to composite components.
+
+For overlays without a separate root element, such as Popover and Tooltip, `class` targets the floating content. `contentClass` can be used for the same element.
 
 Combined components cannot guess the field label. Use a field wrapper where one exists, pass `ariaLabel` on `Select` and `Combobox`, use the visible `label` prop on `Checkbox` and `Switch`, and use `ariaLabel` on `Tabs`. Dialog requires a `title`. Stories run axe with `error` level, so accessibility regressions fail the test suite.
 
