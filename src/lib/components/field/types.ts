@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { SelectItem } from '../select/types.js';
 
+/** Native input types supported by TextField. */
 export type TextFieldType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number';
 
 export type TextFieldProps = {

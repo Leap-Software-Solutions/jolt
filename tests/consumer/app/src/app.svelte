@@ -64,7 +64,9 @@
 		TreeView,
 		UserChip,
 		type ApprovalActionContext,
+		type DataTableSelectionMode,
 		type Reaction,
+		type TextFieldType,
 		type TimelineGroup,
 		toast,
 	} from '@leap-online/jolt';
@@ -117,6 +119,8 @@
 	const tableColumns = [
 		{ id: 'name', header: 'Name', accessor: (row: Engineer) => row.name, sortable: true },
 	];
+	const tableSelectionMode: DataTableSelectionMode = 'multiple';
+	const searchFieldType: TextFieldType = 'search';
 
 	const checkedAt = new Date(Date.now() - 3 * 60 * 60 * 1000);
 
@@ -380,7 +384,7 @@
 				/>
 				<Button variant="outline" size="sm" onclick={() => (editingCard = true)}>Edit card</Button>
 				<ReactionBar bind:reactions ariaLabel="Retro card reactions" />
-				<TextField label="Search" placeholder="Search" bind:value={name} />
+				<TextField label="Search" type={searchFieldType} placeholder="Search" bind:value={name} />
 				<FileUpload
 					files={[notesFile, sourceFile]}
 					multiple
@@ -469,7 +473,7 @@
 					data={engineers}
 					columns={tableColumns}
 					caption="Engineers"
-					selectionMode="multiple"
+					selectionMode={tableSelectionMode}
 					getRowId={(engineer) => engineer.name}
 					virtualize={{ height: 180 }}
 				/>

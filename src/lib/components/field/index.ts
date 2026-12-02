@@ -7,4 +7,5 @@ export type {
 	SelectFieldProps,
 	TextareaFieldProps,
 	TextFieldProps,
+	TextFieldType,
 } from './types.js';

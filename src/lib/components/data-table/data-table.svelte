@@ -26,6 +26,7 @@
 		rowHeight?: number;
 	};
 
+	/** Row selection behaviour. */
 	export type DataTableSelectionMode = 'none' | 'single' | 'multiple';
 
 	export type DataTableColumn<T extends object> = {
