@@ -14,6 +14,8 @@
 	bind:value
 	bind:open
 	ariaLabel="Reporting period"
+	class="custom-range-trigger"
+	calendarClass="custom-range-calendar"
 	onOpenChange={(next) => (openEvents = [...openEvents, next])}
 />
 <span data-testid="range">

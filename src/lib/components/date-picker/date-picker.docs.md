@@ -6,7 +6,7 @@
 <DatePicker bind:value ariaLabel="Start date" />
 ```
 
-Pass `minValue` and `maxValue` to constrain the available dates, and `numberOfMonths` for wider calendars. The trigger shows the selected date or the placeholder; `open` is bindable for controlled popovers.
+Pass `minValue` and `maxValue` to constrain the available dates. The trigger shows the selected date or the placeholder; `open` is bindable for controlled popovers. Use `class` for the trigger and `calendarClass` for the calendar.
 
 ## Accessibility
 

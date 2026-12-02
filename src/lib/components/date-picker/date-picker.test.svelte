@@ -12,6 +12,8 @@
 	bind:value
 	bind:open
 	ariaLabel="Start date"
+	class="custom-picker-trigger"
+	calendarClass="custom-picker-calendar"
 	onOpenChange={(next) => (openEvents = [...openEvents, next])}
 />
 <span data-testid="date">{value?.toString() ?? ''}</span>

@@ -39,12 +39,14 @@
 		locale?: string;
 		/** First day of the week. */
 		weekStartsOn?: DateRangePickerWeekStartsOn;
-		/** Additional classes for the outer element. */
+		/** Additional classes for the trigger, which is the visible outer control. */
 		class?: string;
 		/** Additional classes for the trigger. */
 		triggerClass?: string;
-		/** Additional classes for the content region. */
+		/** Additional classes for the popover content. */
 		contentClass?: string;
+		/** Additional classes for the calendar. */
+		calendarClass?: string;
 	};
 </script>
 
@@ -76,6 +78,7 @@
 		class: className,
 		triggerClass,
 		contentClass,
+		calendarClass,
 	}: Props = $props();
 
 	const formatter = $derived(new DateFormatter(locale, { dateStyle: 'medium' }));
@@ -116,7 +119,7 @@
 			variant="outline"
 			{disabled}
 			aria-label={`${ariaLabel}: ${displayValue}`}
-			class={cls('w-64 justify-start gap-2 text-left font-normal', triggerClass)}
+			class={cls('w-64 justify-start gap-2 text-left font-normal', triggerClass, className)}
 		>
 			<CalendarIcon class="size-4 shrink-0 text-muted-foreground" />
 			<span class={cls('truncate', !value.start && 'text-muted-foreground')}>{displayValue}</span>
@@ -137,6 +140,6 @@
 		{locale}
 		{weekStartsOn}
 		{calendarLabel}
-		class={className}
+		class={calendarClass}
 	/>
 </Popover>

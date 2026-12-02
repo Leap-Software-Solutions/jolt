@@ -6,7 +6,7 @@
 <DateRangePicker bind:value ariaLabel="Reporting period" />
 ```
 
-The bound value is `{ start, end }`; either side can be empty while the reader is choosing. Set `numberOfMonths`, `minValue`, `maxValue`, and `minDays`/`maxDays` to shape the allowed range.
+The bound value is `{ start, end }`; either side can be empty while the reader is choosing. Set `numberOfMonths`, `minValue`, `maxValue`, and `minDays`/`maxDays` to shape the allowed range. Use `class` for the trigger and `calendarClass` for the calendar.
 
 ## Accessibility
 

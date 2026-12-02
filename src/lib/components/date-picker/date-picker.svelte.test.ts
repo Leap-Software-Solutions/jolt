@@ -11,6 +11,7 @@ test('selects a date, closes, and notifies open change callbacks', async () => {
 	const trigger = target.querySelector<HTMLButtonElement>('button');
 
 	expect(trigger).not.toBeNull();
+	expect(trigger?.classList.contains('custom-picker-trigger')).toBe(true);
 
 	await userEvent.click(trigger!);
 	await tick();
@@ -20,6 +21,9 @@ test('selects a date, closes, and notifies open change callbacks', async () => {
 	);
 
 	expect(date).not.toBeNull();
+	expect(
+		document.querySelector('[data-slot="calendar"]')?.classList.contains('custom-picker-calendar'),
+	).toBe(true);
 
 	await userEvent.click(date!);
 	await tick();

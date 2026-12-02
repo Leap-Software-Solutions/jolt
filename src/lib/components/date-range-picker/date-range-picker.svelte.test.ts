@@ -11,6 +11,7 @@ test('selects a complete date range and closes the popover', async () => {
 	const trigger = target.querySelector<HTMLButtonElement>('button');
 
 	expect(trigger).not.toBeNull();
+	expect(trigger?.classList.contains('custom-range-trigger')).toBe(true);
 
 	await userEvent.click(trigger!);
 	await tick();
@@ -20,6 +21,9 @@ test('selects a complete date range and closes the popover', async () => {
 	);
 
 	expect(end).not.toBeNull();
+	expect(
+		document.querySelector('[data-slot="calendar"]')?.classList.contains('custom-range-calendar'),
+	).toBe(true);
 
 	await userEvent.click(end!);
 	await tick();
