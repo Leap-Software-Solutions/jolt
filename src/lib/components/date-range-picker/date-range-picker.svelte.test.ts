@@ -26,6 +26,7 @@ test('selects a complete date range and closes the popover', async () => {
 
 	expect(target.querySelector('[data-testid="range"]')?.textContent).toContain('2026-11-07');
 	expect(trigger?.getAttribute('aria-expanded')).toBe('false');
+	expect(target.querySelector('[data-testid="open-events"]')?.textContent).toBe('true,false');
 
 	unmount(app);
 	target.remove();

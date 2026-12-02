@@ -58,6 +58,7 @@
 	function selectItem(item: CommandPaletteItem): void {
 		item.onSelect?.();
 		open = false;
+		onOpenChange?.(false);
 	}
 </script>
 

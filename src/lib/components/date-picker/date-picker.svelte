@@ -73,11 +73,16 @@
 		value ? formatter.format(value.toDate(getLocalTimeZone())) : placeholder,
 	);
 
+	function closePopover(): void {
+		open = false;
+		onOpenChange?.(false);
+	}
+
 	function handleValueChange(next: CalendarValue | undefined): void {
 		if (!next || Array.isArray(next) || 'start' in next) return;
 		value = next;
 		onValueChange?.(next);
-		open = false;
+		closePopover();
 	}
 </script>
 

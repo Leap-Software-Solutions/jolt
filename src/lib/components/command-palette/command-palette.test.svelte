@@ -3,6 +3,7 @@
 
 	let open = $state(false);
 	let picked = $state('none');
+	let openEvents = $state<boolean[]>([]);
 
 	const groups: CommandPaletteGroup[] = [
 		{
@@ -15,10 +16,11 @@
 	];
 </script>
 
-<CommandPalette bind:open {groups}>
+<CommandPalette bind:open {groups} onOpenChange={(next) => (openEvents = [...openEvents, next])}>
 	{#snippet trigger(props)}
 		<button {...props} type="button">Open commands</button>
 	{/snippet}
 </CommandPalette>
 <span data-testid="picked">{picked}</span>
 <span data-testid="open">{open}</span>
+<span data-testid="open-events">{openEvents.join(',')}</span>

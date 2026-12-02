@@ -26,6 +26,7 @@ test('runs a command and closes the palette', async () => {
 
 	expect(target.querySelector('[data-testid="picked"]')?.textContent).toBe('save');
 	expect(target.querySelector('[data-testid="open"]')?.textContent).toBe('false');
+	expect(target.querySelector('[data-testid="open-events"]')?.textContent).toBe('true,false');
 
 	unmount(app);
 	target.remove();

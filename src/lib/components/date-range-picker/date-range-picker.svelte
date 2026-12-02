@@ -90,12 +90,17 @@
 		return placeholder;
 	});
 
+	function closePopover(): void {
+		open = false;
+		onOpenChange?.(false);
+	}
+
 	function handleValueChange(next: CalendarValue | undefined): void {
 		if (!next || Array.isArray(next) || !('start' in next)) return;
 
 		value = next;
 		onValueChange?.(next);
-		if (next.start && next.end) open = false;
+		if (next.start && next.end) closePopover();
 	}
 </script>
 
