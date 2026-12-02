@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { CalendarDate } from '@internationalized/date';
-	import DatePicker from './date-picker.svelte';
-	import type { DatePickerValue } from './date-picker.svelte';
+	import DatePicker, { type DatePickerValue } from './date-picker.svelte';
 
 	let value = $state<DatePickerValue | undefined>(new CalendarDate(2026, 11, 3));
 	let open = $state(false);
