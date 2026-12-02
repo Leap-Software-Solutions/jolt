@@ -58,7 +58,7 @@
 		"storybook": "storybook dev -p 6006 --no-open",
 		"storybook:build": "storybook build",
 		"package": "svelte-package && publint",
-		"package:types": "attw --pack .",
+		"package:types": "attw --pack . --profile esm-only --ignore-rules internal-resolution-error --entrypoints .",
 		"test:consumer": "pnpm build && node tests/consumer/verify.mjs",
 		"changeset": "changeset"
 	},

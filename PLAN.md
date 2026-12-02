@@ -665,7 +665,7 @@ Package validation:
 
 - `svelte-package` build;
 - `publint` for export map and file correctness — hard CI gate;
-- `attw --pack .` as an advisory local check — Svelte-only export conditions can produce expected warnings, so it does not block CI initially;
+- `attw --pack . --profile esm-only --ignore-rules internal-resolution-error --entrypoints .` checks ESM and bundler resolution for the package root. Node cannot resolve raw `.svelte` internals without the Svelte toolchain, so that Svelte-specific internal-resolution finding is suppressed; consumer bundling and `publint` remain hard gates. The CSS entrypoint is covered by the consumer fixture rather than ATTW.
 - `pnpm pack` into a temp consumer app that imports components and `@leap-online/jolt/styles.css`, builds with Vite, and asserts that a known component utility class is present in the output CSS.
 
 The packed-tarball consumer fixture remains a release gate alongside `publint`.
@@ -686,7 +686,7 @@ Visual regression is deferred. If needed later, use Playwright screenshots rathe
 CI lives in `.github/workflows/ci.yml` and runs on pull requests and pushes to `main`:
 
 - **Verify:** install with the frozen lockfile, build, run `svelte-check`, lint, and check for changesets on pull requests.
-- **Test and package:** install Playwright Chromium, run unit/component/story tests, build the package with `publint`, build Storybook, and run the packed-tarball consumer fixture on `main`.
+- **Test and package:** install Playwright Chromium, run unit/component/story tests, build the package with `publint`, validate ESM and bundler types with ATTW, build Storybook, and run the packed-tarball consumer fixture on `main`.
 
 The release workflow lives in `.github/workflows/release.yml` and runs on `v*` tags:
 

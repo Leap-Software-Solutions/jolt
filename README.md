@@ -22,6 +22,7 @@ pnpm lint           # Prettier + ESLint
 pnpm test           # unit, component, and story tests
 pnpm build          # svelte-package
 pnpm package        # build + publint
+pnpm package:types  # ATTW ESM + bundler type resolution
 pnpm test:consumer  # packed-tarball consumer smoke test
 ```
 

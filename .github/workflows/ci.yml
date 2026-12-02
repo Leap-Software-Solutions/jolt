@@ -57,6 +57,7 @@ jobs:
       - run: pnpm test
       - run: pnpm test:storybook
       - run: pnpm package
+      - run: pnpm package:types
       - run: pnpm storybook:build
       - name: Test consumer fixture
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
