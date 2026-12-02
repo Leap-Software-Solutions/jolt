@@ -686,7 +686,7 @@ Visual regression is deferred. If needed later, use Playwright screenshots rathe
 CI lives in `.github/workflows/ci.yml` and runs on pull requests and pushes to `main`:
 
 - **Verify:** install with the frozen lockfile, build, run `svelte-check`, lint, and check for changesets on pull requests.
-- **Test and package:** install Playwright Chromium, run unit/component/story tests, build the package with `publint`, validate ESM and bundler types with ATTW, build Storybook, and run the packed-tarball consumer fixture on `main`.
+- **Test and package:** install Playwright Chromium, run all Vitest projects once, build the package with `publint`, validate ESM and bundler types with ATTW, build Storybook, and run the packed-tarball consumer fixture on `main`.
 
 The release workflow lives in `.github/workflows/release.yml` and runs on `v*` tags:
 

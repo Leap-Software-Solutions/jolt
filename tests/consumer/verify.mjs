@@ -17,7 +17,6 @@ function run(command, args, cwd) {
 }
 
 try {
-	run('pnpm', ['build'], root);
 	run('pnpm', ['pack', '--pack-destination', temp], root);
 
 	const tarball = readdirSync(temp).find((file) => file.endsWith('.tgz'));
