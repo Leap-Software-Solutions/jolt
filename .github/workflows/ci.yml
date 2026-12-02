@@ -30,7 +30,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+      - run: pnpm check:docs
       - run: pnpm check
       - run: pnpm lint
       - name: Check changesets

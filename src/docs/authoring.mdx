@@ -63,9 +63,14 @@ Stories are the examples, not a second API reference.
 
 Stories run axe at error level. That catches structural problems, not missing keyboard flows or misleading semantics. For interactive components, verify focus order, Escape handling, arrow keys, and announcements manually or with a play function.
 
+## Validation
+
+Run `pnpm check:docs` before opening a pull request. It builds the package and validates fenced Svelte examples, component props and named snippets, public prop JSDoc, and story/autodocs wiring. The check uses the generated public declarations, which catches documentation that disagrees with the shipped API.
+
 ## Checklist
 
 - [ ] `<component>.docs.md` exists and is imported by the story.
+- [ ] `pnpm check:docs` passes.
 - [ ] The primary story comes first.
 - [ ] Every public prop has JSDoc.
 - [ ] Controls do not expose unusable snippet or callback rows.

@@ -4,7 +4,7 @@
 
 ```svelte
 <ChatViewport ariaLabel="Conversation">
-	<ChatMessage ... />
+	<ChatMessage role="assistant" name="Jolt">The change is ready to review.</ChatMessage>
 </ChatViewport>
 ```
 

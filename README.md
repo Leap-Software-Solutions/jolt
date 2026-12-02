@@ -17,6 +17,7 @@ Useful commands:
 
 ```sh
 pnpm check          # svelte-check
+pnpm check:docs     # build + documentation API validation
 pnpm lint           # Prettier + ESLint
 pnpm test           # unit, component, and story tests
 pnpm build          # svelte-package
