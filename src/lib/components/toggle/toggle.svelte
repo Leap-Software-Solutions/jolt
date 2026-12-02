@@ -54,7 +54,7 @@
 
 <BitsToggle.Root
 	{...triggerProps}
-	{pressed}
+	bind:pressed
 	{onPressedChange}
 	{disabled}
 	{type}

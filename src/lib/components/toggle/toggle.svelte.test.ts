@@ -12,11 +12,13 @@ test('toggles the pressed state', async () => {
 
 	expect(button).not.toBeNull();
 	expect(button?.getAttribute('aria-pressed')).toBe('false');
+	expect(target.querySelector('[data-testid="pressed"]')?.textContent).toBe('false');
 
 	await userEvent.click(button!);
 	await tick();
 
 	expect(button?.getAttribute('aria-pressed')).toBe('true');
+	expect(target.querySelector('[data-testid="pressed"]')?.textContent).toBe('true');
 
 	unmount(app);
 	target.remove();
