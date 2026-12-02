@@ -10,8 +10,8 @@
 		name?: string;
 		/** Current value. */
 		value?: string;
-		/** Visible label. */
-		label?: string;
+		/** Visible label used as the accessible name. */
+		label: string;
 		/** Supporting description. */
 		description?: string;
 		/** Additional classes for the outer element. */
@@ -33,6 +33,7 @@
 
 	const uid = $props.id();
 	const labelId = `${uid}-label`;
+	const descriptionId = `${uid}-description`;
 
 	let {
 		label,
@@ -58,7 +59,8 @@
 		{name}
 		{value}
 		{onCheckedChange}
-		aria-labelledby={label ? labelId : undefined}
+		aria-labelledby={labelId}
+		aria-describedby={description ? descriptionId : undefined}
 		data-slot="switch-control"
 		class={cls(
 			'peer inline-flex h-5 w-9 shrink-0 items-center rounded-full border-2 border-transparent bg-input transition-[color,box-shadow,background-color] duration-150 ease-out motion-reduce:transition-none',
@@ -81,7 +83,7 @@
 				</span>
 			{/if}
 			{#if description}
-				<span class={cls('text-xs text-muted-foreground', descriptionClass)}>
+				<span id={descriptionId} class={cls('text-xs text-muted-foreground', descriptionClass)}>
 					{description}
 				</span>
 			{/if}

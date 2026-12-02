@@ -1,4 +1,4 @@
-`Checkbox` is a combined checkbox with an optional visible label and description. Use it for independent binary choices and for selecting multiple items from a list.
+`Checkbox` is a combined checkbox with a visible label and optional description. Use it for independent binary choices and for selecting multiple items from a list.
 
 ## Usage
 

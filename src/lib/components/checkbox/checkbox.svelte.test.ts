@@ -13,6 +13,10 @@ test('toggles the bound checked state', async () => {
 	expect(control).not.toBeNull();
 	expect(control?.getAttribute('aria-checked')).toBe('false');
 
+	const labelId = control?.getAttribute('aria-labelledby');
+	expect(labelId).toBeTruthy();
+	expect(target.querySelector(`#${labelId}`)?.textContent).toBe('Accept terms');
+
 	await userEvent.click(control!);
 	await tick();
 

@@ -12,8 +12,8 @@
 		name?: string;
 		/** Current value. */
 		value?: string;
-		/** Visible label. */
-		label?: string;
+		/** Visible label used as the accessible name. */
+		label: string;
 		/** Supporting description. */
 		description?: string;
 		/** IDs of helper text connected through aria-describedby. */

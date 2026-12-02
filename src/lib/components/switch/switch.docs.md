@@ -6,7 +6,7 @@
 <Switch label="Email notifications" bind:checked />
 ```
 
-The visible label is the primary accessible name. `description` adds persistent guidance, while `required`, `name`, and `value` support native form submission.
+The required `label` is the accessible name. `description` adds persistent guidance connected with `aria-describedby`, while `required`, `name`, and `value` support native form submission.
 
 ## Accessibility
 
