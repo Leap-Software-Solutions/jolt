@@ -5,6 +5,6 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	plugins: [tailwindcss(), svelte()],
 	optimizeDeps: {
-		include: ['parse-diff'],
+		include: ['parse-diff', 'svelte-sonner'],
 	},
 });
