@@ -6,6 +6,7 @@
 		ChevronUpIcon,
 		LoaderCircleIcon,
 		PlusIcon,
+		XIcon,
 	} from '@lucide/svelte';
 	import { Combobox as BitsCombobox } from 'bits-ui';
 	import { cls } from '../../utils/index.js';
@@ -28,6 +29,8 @@
 		loading = false,
 		placeholder = 'Search...',
 		ariaLabel,
+		clearable = false,
+		clearLabel = 'Clear selection',
 		triggerLabel = 'Toggle options',
 		id,
 		describedBy,
@@ -78,6 +81,7 @@
 		return undefined;
 	});
 	const selectedLabel = $derived(selectedItem ? getLabel(selectedItem) : '');
+	const hasValue = $derived(value !== undefined);
 
 	let bitValue = $derived(selectedItem ? getKey(selectedItem) : '');
 
@@ -113,6 +117,18 @@
 		if (!onSearch) return;
 		if (debounceTimer) clearTimeout(debounceTimer);
 		debounceTimer = setTimeout(() => onSearch(query), debounceMs);
+	}
+
+	function clearSelection(): void {
+		value = undefined;
+		createdItem = undefined;
+		searchQuery = '';
+		if (inputElement) {
+			inputElement.value = '';
+			inputElement.focus();
+		}
+		onValueChange?.(undefined);
+		if (open && onSearch) onSearch('');
 	}
 
 	function handleOpenChange(next: boolean): void {
@@ -166,14 +182,27 @@
 			}}
 			oninput={(event) => scheduleSearch(event.currentTarget.value)}
 			class={cls(
-				'flex h-9 w-full items-center rounded-md border border-input bg-background px-3 py-2 pe-9 text-sm shadow-xs transition-[color,box-shadow] duration-150 ease-out motion-reduce:transition-none',
+				'flex h-9 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs transition-[color,box-shadow] duration-150 ease-out motion-reduce:transition-none',
 				'placeholder:text-muted-foreground',
 				'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden',
 				invalid && 'border-destructive focus-visible:ring-destructive',
 				'disabled:cursor-not-allowed disabled:opacity-50',
+				clearable && hasValue ? 'pe-16' : 'pe-9',
 				inputClass,
 			)}
 		/>
+		{#if clearable && hasValue && !disabled}
+			<button
+				type="button"
+				data-slot="combobox-clear"
+				aria-label={clearLabel}
+				class="absolute end-8 top-0 flex h-9 items-center justify-center px-2 text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden motion-reduce:transition-none"
+				onmousedown={(event) => event.preventDefault()}
+				onclick={clearSelection}
+			>
+				<XIcon class="size-4" />
+			</button>
+		{/if}
 		<BitsCombobox.Trigger
 			aria-label={triggerLabel}
 			onclick={() => {

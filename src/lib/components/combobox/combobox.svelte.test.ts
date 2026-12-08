@@ -47,3 +47,44 @@ test('forwards field wiring and invalid styling to the input', async () => {
 	unmount(app);
 	target.remove();
 });
+
+test('clears the selected value when clearable', async () => {
+	const target = document.createElement('div');
+	document.body.appendChild(target);
+
+	const app = mount(ComboboxTest, { target, props: { clearable: true } });
+	const input = target.querySelector<HTMLInputElement>('[data-slot="combobox-input"]');
+
+	await userEvent.click(input!);
+	await userEvent.type(input!, 'grace');
+	await tick();
+	await userEvent.keyboard('{ArrowDown}{Enter}');
+	await tick();
+
+	expect(target.querySelector('[data-testid="value"]')?.textContent).toBe('Grace Hopper');
+
+	const clear = target.querySelector('[data-slot="combobox-clear"]');
+	expect(clear).not.toBeNull();
+	await userEvent.click(clear!);
+	await tick();
+
+	expect(target.querySelector('[data-testid="value"]')?.textContent).toBe('none');
+	expect(input?.value).toBe('');
+	expect(target.querySelector('[data-slot="combobox-clear"]')).toBeNull();
+
+	unmount(app);
+	target.remove();
+});
+
+test('does not show a clear button when clearable is false or no value is selected', async () => {
+	const target = document.createElement('div');
+	document.body.appendChild(target);
+
+	const app = mount(ComboboxTest, { target });
+	await tick();
+
+	expect(target.querySelector('[data-slot="combobox-clear"]')).toBeNull();
+
+	unmount(app);
+	target.remove();
+});

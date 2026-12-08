@@ -36,6 +36,10 @@ export type Props<T> = {
 	placeholder?: string;
 	/** Accessible label when no visible label is present. */
 	ariaLabel?: string;
+	/** Shows a clear button when a value is selected. */
+	clearable?: boolean;
+	/** Accessible label for the clear action. */
+	clearLabel?: string;
 	/** Accessible label for the trigger. */
 	triggerLabel?: string;
 	/** ID applied to the text input for label composition. */

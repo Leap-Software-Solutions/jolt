@@ -17,11 +17,15 @@
 		id,
 		describedBy,
 		invalid,
+		clearable,
+		clearLabel,
 	}: {
 		value?: Engineer;
 		id?: string;
 		describedBy?: string;
 		invalid?: boolean;
+		clearable?: boolean;
+		clearLabel?: string;
 	} = $props();
 </script>
 
@@ -35,5 +39,7 @@
 	{id}
 	{describedBy}
 	{invalid}
+	{clearable}
+	{clearLabel}
 />
 <span data-testid="value">{value?.name ?? 'none'}</span>

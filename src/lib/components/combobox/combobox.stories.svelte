@@ -196,6 +196,8 @@
 
 <Story name="Disabled" args={{ disabled: true }} {template} />
 
+<Story name="Clearable" args={{ clearable: true }} {template} />
+
 <Story name="With custom item" template={customTemplate} />
 
 <Story name="Async search" template={asyncTemplate} />
