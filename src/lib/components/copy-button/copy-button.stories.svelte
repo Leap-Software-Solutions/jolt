@@ -26,9 +26,25 @@
 	<CopyButton {...args} />
 {/snippet}
 
+{#snippet asyncTemplate(args: Omit<CopyButtonProps, 'getValue' | 'onCopy' | 'onError'>)}
+	<CopyButton
+		{...args}
+		getValue={async () => {
+			await new Promise((resolve) => setTimeout(resolve, 700));
+			return 'https://api.example.com/v1/export';
+		}}
+	/>
+{/snippet}
+
 <Story name="Default" {template} />
 
 <Story name="With label" args={{ label: 'Copy invite link' }} {template} />
+
+<Story
+	name="Async value"
+	args={{ value: undefined, label: 'Copy export', copyLabel: 'Copy export' }}
+	template={asyncTemplate}
+/>
 
 <Story name="Outline" args={{ label: 'Copy invite link', variant: 'outline' }} {template} />
 

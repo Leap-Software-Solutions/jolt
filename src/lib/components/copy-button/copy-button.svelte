@@ -2,14 +2,18 @@
 	import type { ButtonSize, ButtonVariant } from '../button/index.js';
 
 	export type Props = {
-		/** Current value. */
-		value: string;
+		/** Value to copy. Omit when using getValue. */
+		value?: string;
+		/** Resolves the value on demand, for example from an endpoint. */
+		getValue?: () => Promise<string>;
 		/** Visible label. */
 		label?: string;
 		/** Accessible label for the copy action. */
 		copyLabel?: string;
 		/** Announcement shown after copying. */
 		copiedLabel?: string;
+		/** Announcement shown while getValue is pending. */
+		loadingLabel?: string;
 		/** Announcement shown when copying fails. */
 		errorLabel?: string;
 		/** Announcement shown when clipboard access is unavailable. */
@@ -32,17 +36,19 @@
 </script>
 
 <script lang="ts">
-	import { CheckIcon, CircleXIcon, ClipboardIcon } from '@lucide/svelte';
+	import { CheckIcon, CircleXIcon, ClipboardIcon, LoaderCircleIcon } from '@lucide/svelte';
 	import { onMount } from 'svelte';
 	import { copyText, isClipboardAvailable } from '../../utils/clipboard.js';
 	import { Button } from '../button/index.js';
 
-	type CopyStatus = 'idle' | 'copied' | 'error';
+	type CopyStatus = 'idle' | 'loading' | 'copied' | 'error';
 
 	let {
 		value,
+		getValue,
 		label,
 		copyLabel = 'Copy',
+		loadingLabel = 'Loading',
 		copiedLabel = 'Copied',
 		errorLabel = 'Copy failed',
 		unavailableLabel = 'Clipboard unavailable',
@@ -76,18 +82,21 @@
 		};
 	});
 
-	const isDisabled = $derived(disabled || !isAvailable);
+	const canCopy = $derived(Boolean(getValue) || value !== undefined);
+	const isDisabled = $derived(disabled || !isAvailable || !canCopy || status === 'loading');
 	const stateLabel = $derived(getStateLabel());
 	const announcement = $derived(getAnnouncement());
 
 	function getStateLabel(): string {
 		if (!isAvailable) return unavailableLabel;
+		if (status === 'loading') return loadingLabel;
 		if (status === 'copied') return copiedLabel;
 		if (status === 'error') return errorLabel;
 		return label ?? copyLabel;
 	}
 
 	function getAnnouncement(): string {
+		if (status === 'loading') return `${loadingLabel}.`;
 		if (status === 'copied') return `${copiedLabel}.`;
 		if (status === 'error') return `${errorLabel}.`;
 		return '';
@@ -102,12 +111,33 @@
 	}
 
 	async function handleCopy(): Promise<void> {
+		if (status === 'loading') return;
 		resetStatus();
 
+		let nextValue = value;
+
+		if (getValue) {
+			status = 'loading';
+
+			try {
+				nextValue = await getValue();
+			} catch (error: unknown) {
+				status = 'error';
+				onError?.(error);
+				return;
+			}
+		}
+
+		if (nextValue === undefined) {
+			status = 'error';
+			onError?.(new Error('CopyButton requires a value or getValue.'));
+			return;
+		}
+
 		try {
-			await copyText(value);
+			await copyText(nextValue);
 			status = 'copied';
-			onCopy?.(value);
+			onCopy?.(nextValue);
 			resetTimer = setTimeout(() => {
 				status = 'idle';
 				resetTimer = undefined;
@@ -129,7 +159,9 @@
 	aria-label={label ? undefined : stateLabel}
 	onclick={handleCopy}
 >
-	{#if status === 'copied'}
+	{#if status === 'loading'}
+		<LoaderCircleIcon class="animate-spin" />
+	{:else if status === 'copied'}
 		<CheckIcon class="text-brand-strong" />
 	{:else if status === 'error'}
 		<CircleXIcon class="text-destructive" />

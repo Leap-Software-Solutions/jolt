@@ -36,6 +36,7 @@ const CODE_ONLY_PROPS = [
 	'getItemKey',
 	'getKey',
 	'getLabel',
+	'getValue',
 	'getRowId',
 	'getScrollElement',
 	'normalize',

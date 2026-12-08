@@ -6,7 +6,9 @@
 <CopyButton value="https://api.example.com/v1" />
 ```
 
-The default appearance is icon-only, so provide a meaningful `label` when the surrounding context does not identify the value. Use `copyLabel`, `copiedLabel`, `errorLabel`, and `unavailableLabel` to localise or clarify the states.
+The default appearance is icon-only, so provide a meaningful `label` when the surrounding context does not identify the value. Use `copyLabel`, `copiedLabel`, `loadingLabel`, `errorLabel`, and `unavailableLabel` to localise or clarify the states.
+
+For values that must be fetched first, pass `getValue` instead of `value`. It runs on each copy request, and the button shows a loading state until the value resolves. A rejected request uses the same error state and `onError` callback as a clipboard failure.
 
 ## Accessibility
 
