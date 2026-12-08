@@ -101,7 +101,7 @@ The current components follow this split:
 `Select`, `Combobox`, `MultiSelect`, `SplitButton`, `NavigationMenu`, `Menubar`, `DropdownMenu`, `ContextMenu`, `Tabs`, `Accordion`, `RadioGroup`, `ToggleGroup`, `Breadcrumb`, and `Pagination` take typed item arrays or configuration props. This keeps the markup small and makes keyboard navigation, typeahead, and selection state live in one place.
 
 - `Select` items are `{ value, label, disabled? }`. Pass `getKey` when values are objects.
-- `Combobox` takes your own data array plus `getKey` and `getLabel`. Set `creatable` and provide `createItem` to turn typed text into a value; the create row is hidden when the query exactly matches an existing label.
+- `Combobox` takes your own data array plus `getKey` and `getLabel`. Set `creatable` and provide `createItem` to turn typed text into a value; the create row is hidden when the query exactly matches an existing label. Set `clearable` to expose a clear action once a value is selected.
 - `MultiSelect` uses the same item array plus a bindable `value` array and renders selected items as removable chips.
 - `ContextMenu` uses the same entry union as `DropdownMenu` and opens on the trigger's context-menu event.
 - `NavigationMenu` items either provide a `content` snippet for a panel or an `href` for a direct link; `value` controls the open panel.
@@ -378,7 +378,7 @@ Set `loading` while data is in flight. The table keeps its header and renders `l
 
 - `ConfirmDialog` wraps the alert-dialog behaviour and a destructive confirm action. Use `confirmLabel`, `variant`, and `onConfirm` for irreversible decisions; the dialog closes after confirming.
 - `EmptyState` handles no-data and zero-result states with an optional icon, description, and `action` snippet.
-- `PageHeader` renders the page title, optional description, and `breadcrumb` and `actions` snippets. It keeps the responsive action layout consistent across pages.
+- `PageHeader` renders the page title, optional description, and `breadcrumb` and `actions` snippets. Use `titleSnippet` to replace the heading content or `editableTitle` with `bind:title` and `onTitleChange` for an inline-editable title. It keeps the responsive action layout consistent across pages.
 
 `ApprovalBar` is the decision surface for an outbound action. Show the effect with an optional badge, explain what will happen, and provide `onApprove` and `onReject` handlers. The `children` snippet adds custom detail below the description. The `status` prop switches to an approved or rejected result and removes the actions.
 
@@ -458,7 +458,7 @@ Chat status indicators keep their visible label, and the user bubble inherits it
 <UserChip name="Ada Lovelace" initials="AL" meta="Staff engineer" status="online" />
 ```
 
-`CopyButton` copies a supplied string with the async clipboard API. It handles success, failure, and unavailable-clipboard states, keeps a labelled or icon-only appearance, and announces the result to screen readers. Use `copyLabel`, `copiedLabel`, `errorLabel`, and `unavailableLabel` for custom copy. `CodeBlock` uses it internally, and `ChatActions` shares the same clipboard helper.
+`CopyButton` copies a supplied string with the async clipboard API. It handles success, failure, and unavailable-clipboard states, keeps a labelled or icon-only appearance, and announces the result to screen readers. Use `copyLabel`, `copiedLabel`, `loadingLabel`, `errorLabel`, and `unavailableLabel` for custom copy. Pass `getValue` when the value must be fetched on request. `CodeBlock` uses it internally, and `ChatActions` shares the same clipboard helper.
 
 `ReactionBar` renders a supplied set of emoji reactions as accessible toggle chips. Each reaction carries a stable `key`, an emoji, a required label, a count, and an optional active state. Toggling updates the count optimistically and emits the new array through `onReactionsChange`; `reactions` is bindable. The component does not include an emoji picker or add-reaction flow. Zero counts are hidden, and active chips use the brand tint.
 
