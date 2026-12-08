@@ -12,7 +12,7 @@
 />
 ```
 
-Single-line mode saves on Enter; multiline mode inserts newlines and saves on Cmd/Ctrl+Enter. Escape cancels, and `editing` is bindable for external triggers. `placeholder` and `ariaLabel` are required.
+Single-line mode saves on Enter; multiline mode inserts newlines and saves on Cmd/Ctrl+Enter. Escape cancels, and `editing` is bindable for external triggers. `placeholder` and `ariaLabel` are required. Use `displayClass` and `inputClass` when the editor needs to match larger surrounding typography.
 
 ## Accessibility
 

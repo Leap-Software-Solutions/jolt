@@ -22,6 +22,8 @@
 		class?: string;
 		/** Additional classes for the input. */
 		inputClass?: string;
+		/** Additional classes for the display control. */
+		displayClass?: string;
 		/** Called after the value changes. */
 		onValueChange?: (value: string) => void;
 	};
@@ -45,11 +47,12 @@
 		cancelLabel = 'Cancel',
 		class: className,
 		inputClass,
+		displayClass,
 		onValueChange,
 	}: Props = $props();
 
 	let displayButton = $state<HTMLButtonElement>();
-	let editorRoot = $state<HTMLDivElement>();
+	let editorRoot = $state<HTMLSpanElement>();
 	let inputElement = $state<HTMLInputElement | HTMLTextAreaElement>();
 	let draft = $state('');
 	let wasEditing = false;
@@ -143,12 +146,12 @@
 	}
 </script>
 
-<div data-slot="inline-edit" class={cls('w-full', className)}>
+<span data-slot="inline-edit" class={cls('block w-full', className)}>
 	{#if editing}
-		<div
+		<span
 			bind:this={editorRoot}
 			data-slot="inline-edit-editor"
-			class="relative"
+			class="relative block"
 			onfocusout={handleFocusOut}
 		>
 			{#if multiline}
@@ -175,7 +178,10 @@
 					onkeydown={handleKeydown}
 				/>
 			{/if}
-			<div data-slot="inline-edit-actions" class="absolute end-1 top-1 flex items-center gap-0.5">
+			<span
+				data-slot="inline-edit-actions"
+				class="absolute end-1 top-1/2 flex -translate-y-1/2 items-center gap-0.5"
+			>
 				<Button
 					variant="ghost"
 					size="icon"
@@ -196,8 +202,8 @@
 				>
 					<XIcon />
 				</Button>
-			</div>
-		</div>
+			</span>
+		</span>
 	{:else}
 		<button
 			bind:this={displayButton}
@@ -208,6 +214,7 @@
 				'hover:border-input hover:bg-background hover:shadow-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden',
 				'disabled:cursor-not-allowed disabled:opacity-50',
 				value ? 'text-foreground' : 'text-muted-foreground',
+				displayClass,
 			)}
 			aria-label={`${editLabel}: ${displayValue}`}
 			{disabled}
@@ -216,4 +223,4 @@
 			{displayValue}
 		</button>
 	{/if}
-</div>
+</span>
