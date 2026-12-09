@@ -1,5 +1,13 @@
 # @leap-online/jolt
 
+## 0.11.0
+
+### Minor Changes
+
+- 2664fc89b3e173e1c8a6c413e68118b806574329: Add a `clearable` option to `Combobox`. A clear action appears when a value is selected and resets the value and query; `clearLabel` customises its accessible name.
+- d13ce58787b825dd34e1b9b1f3ffc4a0663dd35c: Allow `CopyButton` to resolve its value on demand through `getValue`. The button shows a loading state while the request is pending and reuses the existing success and error feedback.
+- 21e6c5ac6c8ed32458eaa870bdd99a08b44e9e32: Add custom and editable titles to `PageHeader`. `titleSnippet` replaces the heading content, while `editableTitle` renders the title with `InlineEdit` and reports committed values through `onTitleChange`. `InlineEdit` gains `displayClass` so embedded editors can match surrounding typography.
+
 ## 0.10.0
 
 ### Minor Changes
